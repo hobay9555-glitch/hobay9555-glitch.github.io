@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hobay9555-glitch.github.io/lang-ho/sitemap.xml
