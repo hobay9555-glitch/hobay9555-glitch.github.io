@@ -73,10 +73,36 @@ small{color:#687469}@media(max-width:620px){.grid{grid-template-columns:1fr}.car
 <div class="item"><b>KN-06 · Chất lượng thành phẩm</b>Phiếu kiểm tra nội bộ và phiếu kiểm nghiệm độc lập (nếu có); không đánh đồng hai loại.</div>
 </div>
 </section>
-<section class="card"><h2>5. QR truy cập thông tin</h2>
+<section class="card" id="qr"><h2>5. Mã QR truy cập trang thông tin</h2>
+<p>Đây là QR truy cập website thông tin sản phẩm của HTX. Khi HTX phê duyệt dữ liệu từng lô, có thể tạo QR riêng theo đường dẫn tra cứu lô. QR website này không phải mã UID quốc gia và không phải chứng chỉ xác thực điện tử.</p>
+<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+<div id="qr-code" style="background:#fff;padding:12px;border:1px solid #ddd;min-width:224px;min-height:224px;display:grid;place-items:center"></div>
+<div style="flex:1;min-width:220px"><b>Địa chỉ được mã hóa:</b><p><a id="qr-link" href="https://hobay9555-glitch.github.io/tinh-dau-dai-bi/">https://hobay9555-glitch.github.io/tinh-dau-dai-bi/</a></p><button id="qr-download" type="button" style="background:#173f2b;color:white;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer">Tải ảnh QR PNG</button><p><small>Quét thử bằng điện thoại trước khi in tem/nhãn. Không in QR nếu đường dẫn chưa được kiểm tra trên mạng di động.</small></p></div>
+</div>
+</section>
+<section class="card"><h2>6. QR truy cập thông tin</h2>
 <p>Mã QR trên sản phẩm nên dẫn tới trang thông tin ổn định này hoặc trang tra cứu riêng của từng lô. Khi đã có mã lô và dữ liệu được duyệt, HTX tạo QR riêng dẫn tới địa chỉ có mã lô tương ứng. Không dùng QR chung để khẳng định đã xác thực trên nền tảng quốc gia.</p>
 <div class="good">Đề xuất chuẩn bị theo hai lớp: (1) QR website HTX để người mua đọc thông tin sản phẩm; (2) mã định danh/UID và chứng chỉ số trên Nền tảng quốc gia khi HTX đủ điều kiện và thực hiện theo hướng dẫn chính thức. Hai lớp này bổ trợ nhau, không thay thế nhau.</div>
 </section>
 </main>
 <footer><b>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</b><br>Bản Làng Ho · Xã Kim Ngân · Tỉnh Quảng Trị<br>Điện thoại: 0859 284 568 · Email: htxvungbien@gmail.com<br>© 2026 · ĐẠI BI LÀNG HO – A POÁC</footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+ const target='https://hobay9555-glitch.github.io/tinh-dau-dai-bi/';
+ const box=document.getElementById('qr-code');
+ const link=document.getElementById('qr-link');
+ if(link)link.href=target;
+ if(window.QRCode&&box){
+  new QRCode(box,{text:target,width:200,height:200,colorDark:'#173f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  const btn=document.getElementById('qr-download');
+  if(btn)btn.addEventListener('click',function(){
+   const canvas=box.querySelector('canvas');const img=box.querySelector('img');
+   const data=canvas?canvas.toDataURL('image/png'):img?img.src:null;
+   if(!data){alert('QR chưa sẵn sàng. Vui lòng tải lại trang.');return;}
+   const a=document.createElement('a');a.href=data;a.download='QR-Dai-Bi-Lang-Ho-HTX-Kim-Ngan.png';a.click();
+  });
+ }else if(box){box.textContent='Không tải được thư viện QR. Vui lòng tải lại trang khi có kết nối Internet.';}
+})();
+</script>
 </body></html>
