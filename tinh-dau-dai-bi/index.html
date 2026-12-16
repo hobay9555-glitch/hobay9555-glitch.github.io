@@ -1,81 +1,82 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Trang truy xuất hồ sơ lô sản phẩm Đại Bi Làng Ho của HTX Nông nghiệp và Dược liệu Sạch Kim Ngân.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thông tin sản phẩm, hồ sơ truy xuất nguồn gốc Đại Bi Làng Ho – HTX Nông nghiệp và Dược liệu Sạch Kim Ngân.">
 <meta name="theme-color" content="#173f2b">
-<title>Truy xuất nguồn gốc lô Đại Bi | HTX Kim Ngân</title>
+<title>Đại Bi Làng Ho – Thông tin và truy xuất | HTX Kim Ngân</title>
 <style>
 :root{--g:#173f2b;--g2:#285b3b;--gold:#c6a45c;--cream:#f5f1e7;--ink:#29372e}
-*{box-sizing:border-box}body{margin:0;font:16px/1.7 Inter,"Segoe UI",Arial,sans-serif;background:#f4f6f1;color:var(--ink)}
-header{background:linear-gradient(135deg,#102f20,#285b3b);color:#fff;text-align:center;padding:30px 16px 26px;border-bottom:4px solid var(--gold)}
-.logo{font:700 34px Georgia,serif;color:#e8d29a;letter-spacing:2px}
-header h1{font:700 20px Georgia,serif;margin:8px 0}header p{font-size:13px;margin:4px;color:#e1e8df}
-.container{max-width:850px;margin:26px auto;padding:0 16px}
-.card{background:#fff;border-radius:10px;padding:22px;margin-bottom:18px;box-shadow:0 8px 28px #163b2910;border:1px solid #e9eadf}
-h2{font:700 21px Georgia,serif;color:var(--g);margin:0 0 14px}
-.product{text-align:center;padding:30px 22px}
-.product h2{font-size:27px;margin:12px 0 8px}
-.volume{display:inline-block;background:#f2e6c5;color:#4d3c1e;padding:6px 16px;border-radius:30px;font-weight:700;font-size:13px}
-.product p{margin:6px 0;color:#566258}
-.info{line-height:1.9;font-size:14px}
-.info b{color:#294a34}
-.status{background:#fff6df;border:1px solid #e8d59e;padding:17px;border-radius:8px;color:#654e22;line-height:1.7;font-size:14px}
-.status strong{display:block;margin-bottom:5px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:10px 11px;border:1px solid #e5e7df;text-align:left;vertical-align:top}
-th{background:#edf2e9;color:#234a30}
-.code{font-weight:700;color:#987438;overflow-wrap:anywhere}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.step{padding:15px;border:1px solid #e7e8df;border-radius:7px;background:#fffefa}
-.step b{display:block;color:var(--g);margin-bottom:5px}
-.note{font-size:13px;color:#657065;background:#f3f5ef;border-left:3px solid var(--gold);padding:12px 14px;margin-top:14px}
-footer{background:#102f20;color:#e8eee7;text-align:center;padding:23px 16px;font-size:13px;line-height:1.9;margin-top:34px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6f1;color:var(--ink)}
+header{background:linear-gradient(135deg,#102f20,#285b3b);color:#fff;text-align:center;padding:30px 16px 25px;border-bottom:4px solid var(--gold)}
+.logo{font:700 34px Georgia,serif;color:#e8d29a;letter-spacing:2px}header h1{font:700 20px Georgia,serif;margin:8px 0}header p{font-size:13px;margin:4px;color:#e1e8df}
+main{max-width:900px;margin:26px auto;padding:0 16px}.card{background:#fff;border-radius:12px;padding:23px;margin-bottom:18px;box-shadow:0 8px 28px #163b2910;border:1px solid #e9eadf}
+h2{font:700 21px Georgia,serif;color:var(--g);margin:0 0 14px}.hero{text-align:center;padding:32px 22px}.hero h2{font-size:29px;margin:12px 0}.pill{display:inline-block;background:#f2e6c5;color:#4d3c1e;padding:5px 15px;border-radius:30px;font-weight:700;font-size:13px}
+.alert{background:#fff6df;border:1px solid #e8d59e;padding:16px;border-radius:8px;color:#654e22;font-size:14px}.good{background:#edf5ed;border-left:4px solid #4b8055;padding:14px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:#fbfcf9;border:1px solid #e6e9df;padding:14px;border-radius:8px}.item b{display:block;color:var(--g);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border:1px solid #e5e7df;text-align:left;vertical-align:top}th{background:#edf2e9;color:#234a30}
 a{color:var(--g2)}.back{display:inline-block;margin:0 0 16px;text-decoration:none;font-weight:700}
-@media(max-width:620px){.steps{grid-template-columns:1fr}.card{padding:18px}.product h2{font-size:23px}td,th{padding:8px;font-size:13px}}
+footer{background:#102f20;color:#e8eee7;text-align:center;padding:23px 16px;font-size:13px;line-height:1.9;margin-top:34px}
+small{color:#687469}@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero h2{font-size:24px}td,th{padding:8px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="logo">KN</div><h1>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</h1><p>BẢN LÀNG HO · XÃ KIM NGÂN · QUẢNG TRỊ</p></header>
-<main class="container">
+<header><div class="logo">KN</div><h1>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</h1><p>BẢN LÀNG HO · XÃ KIM NGÂN · TỈNH QUẢNG TRỊ</p></header>
+<main>
 <a class="back" href="../lang-ho/">← Trở về Đại Bi Làng Ho</a>
-<section class="card product"><span class="volume">CHAI THỦY TINH · 10 ml</span><h2>SẢN PHẨM ĐẠI BI LÀNG HO</h2><p>Hỗn hợp tinh dầu Đại Bi và cồn thực phẩm theo hồ sơ phối trộn của HTX.</p><p><b>Mã lô hồ sơ:</b> <span class="code">KN-DB-PT-202612-001</span></p></section>
-<section class="card"><h2>1. Thông tin sản phẩm</h2><div class="info">
-<b>Đơn vị sản xuất:</b> HTX Nông nghiệp và Dược liệu Sạch Kim Ngân<br>
-<b>Vùng nguyên liệu:</b> Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị<br>
-<b>Thành phần theo hồ sơ lô:</b> 50% thể tích tinh dầu Đại Bi và 50% thể tích cồn thực phẩm 96°<br>
-<b>Thể tích hỗn hợp ghi nhận:</b> 10.000 ml (10 lít)<br>
-<b>Quy cách đóng gói theo hồ sơ:</b> chai thủy tinh dung tích danh định 10 ml<br>
-<b>Nhà cung cấp cồn ghi trong KN-04:</b> Công ty TNHH Bạch Long<br>
-<b>Nguồn nguyên liệu cồn do HTX khai báo:</b> tinh bột sắn và nước; hồ sơ lô, nhãn, hóa đơn và tài liệu chất lượng cần được lưu đối chiếu.
-</div><p class="note">Không mô tả sản phẩm này là tinh dầu nguyên chất 100%, vì công thức lô có phối trộn cồn thực phẩm. Tên phân loại, mục đích sử dụng, nhãn và điều kiện lưu thông phải thống nhất với hồ sơ pháp lý, tiêu chuẩn áp dụng và kết quả kiểm nghiệm phù hợp.</p></section>
-<section class="card"><h2>2. Truy xuất nguồn gốc theo lô</h2>
-<div class="steps">
-<div class="step"><b>KN-01 · Lô nguyên liệu</b><span class="code">KN-DB-NL-202612-001</span><p>HTX trực tiếp tổ chức trồng trên diện tích 5 ha; chưa phát sinh liên kết thu mua với hộ dân. Tổng khối lượng ghi nhận: 5.000 kg.</p></div>
-<div class="step"><b>KN-02 · Lô chiết xuất</b><span class="code">KN-DB-CT-202612-001</span><p>10 mẻ chưng cất, mỗi mẻ 500 kg. Thiết bị mã 1500LH, dung tích 1.500 lít; phương pháp chưng cất bằng hơi nước. Sản lượng tinh dầu HTX ghi nhận: 5.000 ml.</p></div>
-<div class="step"><b>KN-04 · Lô phối trộn</b><span class="code">KN-DB-PT-202612-001</span><p>5.000 ml tinh dầu Đại Bi phối trộn với 5.000 ml cồn thực phẩm 96°, theo tỷ lệ thể tích 50:50. Phương pháp ghi nhận: lắc chai.</p></div>
-<div class="step"><b>KN-05 · Chiết rót, đóng chai</b><p>Hồ sơ HTX lập cho công đoạn tại xưởng Kim Ngân, chai thủy tinh danh định 10 ml. Số lượng và kết quả kiểm đếm chỉ được xác nhận sau khi đối chiếu nhật ký thực tế.</p></div>
+<section class="card hero"><span class="pill">THÔNG TIN SẢN PHẨM & TRUY XUẤT NGUỒN GỐC</span><h2>ĐẠI BI LÀNG HO – A POÁC</h2><p>Hành trình từ vùng nguyên liệu Làng Ho đến sản phẩm của HTX Kim Ngân.</p><p><b>Quy cách giới thiệu:</b> chai 10 ml (đối chiếu nhãn và hồ sơ lô trước khi lưu thông).</p></section>
+<section class="card"><h2>1. Thông tin chủ thể và sản phẩm</h2>
+<div class="grid">
+<div class="item"><b>Tổ chức chịu trách nhiệm</b>HTX Nông nghiệp và Dược liệu Sạch Kim Ngân</div>
+<div class="item"><b>Địa chỉ</b>Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị</div>
+<div class="item"><b>Người đại diện liên hệ</b>Hồ Bảy – Chủ tịch HĐQT</div>
+<div class="item"><b>Thông tin liên hệ</b>0859 284 568 · htxvungbien@gmail.com</div>
+<div class="item"><b>Tên sản phẩm</b>Tinh dầu Đại Bi Làng Ho (tên thương mại; tên phân loại phải thống nhất hồ sơ)</div>
+<div class="item"><b>Vùng nguyên liệu</b>Làng Ho, xã Kim Ngân, tỉnh Quảng Trị; thông tin diện tích và từng lô nguyên liệu được cập nhật theo hồ sơ thực tế.</div>
 </div>
-<h2 style="margin-top:22px">3. Sổ cân nguyên liệu KN-01</h2>
-<table><thead><tr><th>Lần cân</th><th>Ngày</th><th>Khối lượng</th></tr></thead><tbody>
-<tr><td>01</td><td>05/12/2026</td><td>1.200 kg</td></tr><tr><td>02</td><td>08/12/2026</td><td>1.200 kg</td></tr><tr><td>03</td><td>11/12/2026</td><td>1.200 kg</td></tr><tr><td>04</td><td>14/12/2026</td><td>1.400 kg</td></tr><tr><th colspan="2">Tổng cộng</th><th>5.000 kg</th></tr>
-</tbody></table>
-<h2 style="margin-top:22px">4. Nhật ký chưng cất KN-02</h2>
-<table><thead><tr><th>Mẻ</th><th>Ngày chưng cất</th><th>Nguyên liệu</th><th>Tinh dầu HTX ghi nhận</th></tr></thead><tbody>
-<tr><td>01</td><td>01/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>02</td><td>03/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>03</td><td>05/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>04</td><td>07/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>05</td><td>09/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>06</td><td>11/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>07</td><td>13/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>08</td><td>15/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>09</td><td>17/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><td>10</td><td>19/12/2026</td><td>500 kg</td><td>500 ml</td></tr><tr><th colspan="2">Tổng cộng theo hồ sơ HTX</th><th>5.000 kg</th><th>5.000 ml</th></tr>
-</tbody></table>
-<p class="note">Sản lượng từng mẻ là số liệu HTX cung cấp và cần đối chiếu sổ vận hành, cách đo thể tích và chứng từ gốc trước khi xác nhận công khai. Ngày 17 và 19/12/2026 là mốc sau thời điểm chuẩn bị trang này; chỉ chuyển trạng thái hoàn thành khi công đoạn đã thực hiện và hồ sơ đã ký xác nhận.</p>
+<p class="alert" style="margin-top:14px"><b>Lưu ý quan trọng:</b> Thành phần, tỷ lệ phối trộn, công dụng, hướng dẫn sử dụng, hạn dùng và trạng thái kiểm nghiệm phải lấy đúng từ công thức được HTX phê duyệt, nhãn đã rà soát và hồ sơ kiểm nghiệm hợp lệ của chính lô sản phẩm. Trang này không tự suy đoán hoặc xác nhận các nội dung đó. Không sử dụng tuyên bố “nguyên chất 100%” nếu sản phẩm thực tế có pha thêm thành phần khác.</p>
 </section>
-<section class="card"><h2>5. Kiểm tra chất lượng và tình trạng lô</h2>
-<div class="status"><strong>Trạng thái công bố trên hệ thống: ĐANG HOÀN THIỆN HỒ SƠ</strong>
-Các phiếu KN-01 đến KN-06 là hệ thống hồ sơ nội bộ HTX. Phiếu KN-06 không thay thế phiếu kiểm nghiệm thành phẩm. Hiện chưa có số phiếu và kết quả kiểm nghiệm thành phẩm được cung cấp để công bố; vì vậy trang này không ghi “đã kiểm nghiệm đạt” và không xác nhận lô đủ điều kiện xuất xưởng.</div>
-<p>Thông tin cảm quan sau phối trộn theo KN-04: màu vàng; mùi đặc trưng Đại Bi; hỗn hợp trong, không nhìn thấy cặn; không ghi nhận phân lớp tại thời điểm kiểm tra sau phối trộn. Đây là ghi nhận cảm quan nội bộ, không thay thế kiểm nghiệm.</p>
-<p>Thông tin kiểm tra thành phẩm, định lượng, độ kín, rò rỉ, nhãn và lưu mẫu chỉ được cập nhật thành kết quả chính thức sau khi người được phân công trực tiếp kiểm tra, ghi nhận phương pháp và ký xác nhận.</p>
+<section class="card"><h2>2. Tra cứu theo mã lô</h2>
+<div class="good"><b>Trạng thái hiện tại: CỔNG THÔNG TIN ĐANG ĐƯỢC CHUẨN HÓA.</b><br>HTX chỉ công khai dữ liệu lô sau khi đã đối chiếu hồ sơ gốc và người phụ trách xác nhận. Mã lô sản xuất nội bộ không phải mã UID quốc gia; QR của website này không tự động trở thành mã UID hoặc chứng chỉ số.</div>
+<p>Để tra cứu một lô cụ thể, HTX cần công bố tối thiểu các thông tin đã xác thực:</p>
+<table><tbody>
+<tr><th>Nhóm dữ liệu</th><th>Thông tin cần ghi nhận</th></tr>
+<tr><td>Dữ liệu chủ</td><td>Tên sản phẩm; chủ thể sản xuất/kinh doanh; địa chỉ; thương hiệu; tiêu chuẩn áp dụng; mã lô/mẻ; hạn sử dụng nếu có.</td></tr>
+<tr><td>Nguyên liệu</td><td>Mã lô nguyên liệu; vùng trồng/nguồn cung; ngày thu hái/tiếp nhận; khối lượng; người giao/nhận; chứng từ liên quan.</td></tr>
+<tr><td>Sản xuất</td><td>Mã mẻ chưng cất; ngày thực hiện; khối lượng đầu vào; thiết bị; thông số chính; sản lượng thu hồi; người vận hành.</td></tr>
+<tr><td>Chế biến/đóng gói</td><td>Mã lô phối trộn; thành phần và tỷ lệ thực tế; số lô nguyên liệu thành phần; ngày đóng gói; số lượng; quy cách.</td></tr>
+<tr><td>Chất lượng</td><td>Tiêu chuẩn áp dụng; phiếu kiểm nghiệm đúng mẫu; kết quả; đơn vị thử nghiệm; hồ sơ công bố/chứng nhận nếu thuộc diện áp dụng.</td></tr>
+<tr><td>Lưu thông</td><td>Ngày xuất kho; số lượng; đơn vị nhận/đại lý khi có nghĩa vụ ghi nhận; thông tin thu hồi/cảnh báo nếu phát sinh.</td></tr>
+</tbody></table>
+<p><small>Không công khai dữ liệu cá nhân, chữ ký, số điện thoại riêng hoặc chứng từ có thông tin mật. Chỉ đăng tải tài liệu được phép chia sẻ và che thông tin không cần thiết.</small></p>
 </section>
-<section class="card"><h2>6. Các biểu mẫu hồ sơ của HTX</h2>
-<table><tbody><tr><td><b>KN-01</b></td><td>Phiếu tiếp nhận và xác nhận nguồn nguyên liệu Đại Bi</td></tr><tr><td><b>KN-02</b></td><td>Biên bản chưng cất và thu hồi tinh dầu Đại Bi</td></tr><tr><td><b>KN-03</b></td><td>Phiếu kiểm tra tinh dầu sau chưng cất</td></tr><tr><td><b>KN-04</b></td><td>Biên bản phối trộn tinh dầu Đại Bi với cồn thực phẩm</td></tr><tr><td><b>KN-05</b></td><td>Biên bản chiết rót, đóng chai và đóng gói</td></tr><tr><td><b>KN-06</b></td><td>Phiếu kiểm tra chất lượng thành phẩm</td></tr></tbody></table>
-<p class="note">Bản tóm tắt này không thay thế hồ sơ gốc. Khách hàng, đối tác và cơ quan có thẩm quyền có thể liên hệ HTX để đề nghị đối chiếu tài liệu phù hợp phạm vi được phép cung cấp.</p>
+<section class="card"><h2>3. Quy định pháp luật và lộ trình áp dụng</h2>
+<p><b>Nghị định 372/2026/NĐ-CP</b> quy định hoạt động định danh, xác thực và truy xuất nguồn gốc sản phẩm, hàng hóa; có hiệu lực từ ngày <b>01/01/2027</b>.</p>
+<ul>
+<li>Điều 1 phân biệt cách áp dụng theo mức độ rủi ro: nhóm rủi ro cao áp dụng bắt buộc theo danh mục/lộ trình và yêu cầu chuyên ngành; nhóm rủi ro trung bình, thấp được khuyến khích thực hiện tự nguyện.</li>
+<li>Điều 3 xác định dữ liệu chủ gồm các thông tin cốt lõi như tên sản phẩm, chủ thể sản xuất/kinh doanh, mã số định danh hoặc mã số thuế, địa chỉ, xuất xứ, nhãn hiệu, mã lô/mẻ, hạn dùng (nếu có) và tiêu chuẩn áp dụng.</li>
+<li>Điều 5 quy định mã UID là đường dẫn số được tạo lập trên Nền tảng quốc gia; UID không phải mã lô nội bộ tự đặt và không được HTX tự nhận là UID.</li>
+<li>Điều 9–11 quy định việc định danh, xác thực và truy xuất trên nền tảng quốc gia; nghiệp vụ truy xuất tiếp tục thực hiện theo Nghị định 37/2026/NĐ-CP và pháp luật chuyên ngành.</li>
+<li>Điều 21, 23 và 25 đặt ra trách nhiệm thu thập, cập nhật, kết nối, chia sẻ và bảo đảm tính chính xác, đầy đủ, kịp thời của dữ liệu theo phạm vi áp dụng.</li>
+</ul>
+<p><b>Nguyên tắc triển khai cho HTX:</b> chủ động chuẩn hóa dữ liệu theo lô ngay từ bây giờ; theo dõi danh mục rủi ro, hướng dẫn chuyên ngành và điều kiện kỹ thuật do cơ quan có thẩm quyền công bố; chỉ kết nối và sử dụng UID khi thực hiện đúng quy trình trên Nền tảng quốc gia.</p>
+<p><a href="https://vanban.chinhphu.vn/?docid=219673&pageid=27160&typegroupid=4" target="_blank" rel="noopener">Xem toàn văn Nghị định 372/2026/NĐ-CP tại Cổng văn bản Chính phủ</a>.</p>
+<p><a href="https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-372-2026-nd-cp-470605.htm" target="_blank" rel="noopener">Xem Công báo Chính phủ</a>.</p>
+</section>
+<section class="card"><h2>4. Mô hình hồ sơ truy xuất HTX cần duy trì</h2>
+<div class="grid">
+<div class="item"><b>KN-01 · Nguyên liệu</b>Vùng trồng, ngày thu hái, cân nhận, mã lô nguyên liệu và người xác nhận.</div>
+<div class="item"><b>KN-02 · Chưng cất</b>Mã mẻ, ngày chưng cất, lượng nguyên liệu, thông số, lượng tinh dầu thu hồi.</div>
+<div class="item"><b>KN-03 · Kiểm tra bán thành phẩm</b>Chỉ tiêu, phương pháp, thiết bị đo, kết quả và người kiểm tra.</div>
+<div class="item"><b>KN-04 · Phối trộn</b>Công thức đã duyệt, mã lô từng thành phần, khối lượng/thể tích và người thực hiện.</div>
+<div class="item"><b>KN-05 · Đóng gói</b>Ngày đóng gói, số chai, quy cách, mã lô thành phẩm, bao bì và nhãn sử dụng.</div>
+<div class="item"><b>KN-06 · Chất lượng thành phẩm</b>Phiếu kiểm tra nội bộ và phiếu kiểm nghiệm độc lập (nếu có); không đánh đồng hai loại.</div>
+</div>
+</section>
+<section class="card"><h2>5. QR truy cập thông tin</h2>
+<p>Mã QR trên sản phẩm nên dẫn tới trang thông tin ổn định này hoặc trang tra cứu riêng của từng lô. Khi đã có mã lô và dữ liệu được duyệt, HTX tạo QR riêng dẫn tới địa chỉ có mã lô tương ứng. Không dùng QR chung để khẳng định đã xác thực trên nền tảng quốc gia.</p>
+<div class="good">Đề xuất chuẩn bị theo hai lớp: (1) QR website HTX để người mua đọc thông tin sản phẩm; (2) mã định danh/UID và chứng chỉ số trên Nền tảng quốc gia khi HTX đủ điều kiện và thực hiện theo hướng dẫn chính thức. Hai lớp này bổ trợ nhau, không thay thế nhau.</div>
 </section>
 </main>
-<footer><b>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</b><br>Bản Làng Ho · Xã Kim Ngân · Tỉnh Quảng Trị<br>HỆ THỐNG THÔNG TIN TRUY XUẤT LÔ SẢN PHẨM<br>Điện thoại: 0859 284 568 · Email: htxvungbien@gmail.com<br>© 2026 · KIM NGÂN</footer>
+<footer><b>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</b><br>Bản Làng Ho · Xã Kim Ngân · Tỉnh Quảng Trị<br>Điện thoại: 0859 284 568 · Email: htxvungbien@gmail.com<br>© 2026 · ĐẠI BI LÀNG HO – A POÁC</footer>
 </body></html>
