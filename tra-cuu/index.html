@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f2b">
+<meta name="description" content="Cổng tra cứu mã lô và QR truy xuất nội bộ sản phẩm Đại Bi Làng Ho – HTX Kim Ngân.">
+<title>Tra cứu lô & tạo QR | Đại Bi Làng Ho – HTX Kim Ngân</title>
+<style>
+:root{--green:#173f2b;--green2:#285b3b;--gold:#c6a45c;--paper:#f5f6f1;--ink:#26352b;--muted:#68766b;--line:#e3e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,#102f20,var(--green2));color:#fff;padding:26px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+.brand{font:700 30px Georgia,serif;color:#ead39b;letter-spacing:2px}header h1{font:700 20px Georgia,serif;margin:7px 0}header p{margin:0;color:#e4ebe3;font-size:13px}
+main{max-width:960px;margin:26px auto;padding:0 15px}.back{display:inline-block;margin-bottom:14px;color:var(--green);font-weight:700;text-decoration:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #153c2710}
+h2{font:700 22px Georgia,serif;color:var(--green);margin:0 0 12px}.lead{color:var(--muted);margin-top:0}
+.notice{background:#fff6df;border:1px solid #ead9a8;border-radius:9px;padding:14px;color:#654d20;font-size:14px}
+.ok{background:#edf5ed;border-left:4px solid #52845a;padding:13px 15px;font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 6px}input{width:100%;padding:13px;border:1px solid #cbd5ca;border-radius:8px;font:inherit}
+button,.button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:12px 17px;font-weight:700;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
+button.secondary{background:#e9efe7;color:var(--green)}button:focus,input:focus,a:focus{outline:3px solid #d7bd78;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qrbox{min-height:235px;display:grid;place-items:center;background:#fff;border:1px dashed #b9c6b8;border-radius:10px;padding:12px}.qrbox img,.qrbox canvas{max-width:100%;height:auto}
+.data{display:grid;grid-template-columns:180px 1fr;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}.data div{padding:10px 12px;border-bottom:1px solid var(--line)}.data div:nth-child(odd){background:#f2f5ef;font-weight:700;color:var(--green)}
+small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-align:center;padding:22px;font-size:13px;margin-top:30px}
+@media(max-width:650px){.row{grid-template-columns:1fr}.card{padding:17px}.data{grid-template-columns:1fr}.data div:nth-child(odd){border-bottom:0;padding-bottom:2px}.data div:nth-child(even){padding-top:3px}}
+</style>
+</head>
+<body>
+<header><div class="brand">KN</div><h1>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</h1><p>ĐẠI BI LÀNG HO · A POÁC · QUẢNG TRỊ</p></header>
+<main>
+<a class="back" href="../tinh-dau-dai-bi/">← Trang thông tin sản phẩm</a>
+<section class="card">
+<h2>Cổng tra cứu mã lô sản phẩm</h2>
+<p class="lead">Tra cứu thông tin công khai theo mã lô thành phẩm do HTX quản lý. Mã lô nội bộ và QR website không đồng nghĩa với UID quốc gia.</p>
+<div id="result" class="notice" role="status">Chưa chọn mã lô. Nhập mã lô hoặc quét QR riêng trên sản phẩm để tra cứu.</div>
+<div class="data" style="margin-top:16px">
+<div>Chủ thể</div><div>HTX Nông nghiệp và Dược liệu Sạch Kim Ngân</div>
+<div>Sản phẩm</div><div>Tinh dầu Đại Bi Làng Ho – thông tin thành phần theo nhãn và hồ sơ lô đã duyệt</div>
+<div>Mã lô thành phẩm</div><div id="lot-display">Chưa có mã lô</div>
+<div>Trạng thái công bố</div><div id="status-display">Chưa xác nhận công khai</div>
+<div>Liên kết hồ sơ</div><div>KN-01 đến KN-06: hồ sơ nội bộ của HTX; chỉ công khai dữ liệu đã được kiểm tra và phê duyệt.</div>
+</div>
+<p class="muted"><small>Phiên bản cổng tra cứu hiện tại không tự kết nối cơ sở dữ liệu sản xuất. Nếu mã lô chưa được HTX đưa vào danh mục công khai đã duyệt, hệ thống sẽ thông báo chưa có dữ liệu xác thực, không tự suy diễn số liệu.</small></p>
+</section>
+<section class="card">
+<h2>Tạo QR cho một mã lô</h2>
+<p class="lead">Dùng công cụ này để tạo QR dẫn thẳng tới trang tra cứu của mã lô. Chỉ in và dán lên sản phẩm sau khi mã lô, hồ sơ KN-01–KN-06 và dữ liệu công khai đã được HTX phê duyệt.</p>
+<label for="lot-input">Mã lô thành phẩm</label>
+<input id="lot-input" type="text" maxlength="60" placeholder="Ví dụ: KN-DB-TP-202612-001" autocomplete="off">
+<button id="make" type="button">Tạo QR cho mã lô</button>
+<button id="download" class="secondary" type="button" disabled>Tải ảnh QR PNG</button>
+<div class="row" style="margin-top:18px">
+<div><div id="qr" class="qrbox"><span class="muted">QR sẽ hiển thị tại đây</span></div></div>
+<div><b>Đường dẫn tra cứu được mã hóa</b><p id="target" style="overflow-wrap:anywhere" class="muted">Chưa tạo</p><div class="notice">Lưu ý: QR chỉ là phương tiện mở đường dẫn. QR không chứng minh chất lượng, nguồn gốc hoặc tình trạng pháp lý của sản phẩm.</div></div>
+</div>
+</section>
+<section class="card">
+<h2>Chuỗi hồ sơ nội bộ đã thiết lập</h2>
+<div class="data">
+<div>KN-01</div><div>Tiếp nhận, xác nhận nguồn nguyên liệu</div>
+<div>KN-02</div><div>Chưng cất và thu hồi tinh dầu</div>
+<div>KN-03</div><div>Kiểm tra tinh dầu sau chưng cất</div>
+<div>KN-04</div><div>Phối trộn – áp dụng khi có công đoạn phối trộn</div>
+<div>KN-05</div><div>Chiết rót, đóng chai và đóng gói</div>
+<div>KN-06</div><div>Kiểm tra chất lượng thành phẩm</div>
+</div>
+<p class="muted">Trang web không thay thế hồ sơ gốc có chữ ký, nhật ký sản xuất, phiếu kiểm nghiệm hoặc các nghĩa vụ pháp lý khác. Dữ liệu cá nhân, chữ ký và chứng từ mật không được công khai trên trang tra cứu.</p>
+</section>
+</main>
+<footer><b>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</b><br>Bản Làng Ho · Xã Kim Ngân · Tỉnh Quảng Trị</footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ const lotParam=params.get('lot');
+ function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\\s+/g,'');}
+ function showLot(lot){
+  $('lot-display').textContent=lot||'Chưa có mã lô';
+  $('status-display').textContent=lot?'Chưa có dữ liệu lô được HTX phê duyệt công khai':'Chưa xác nhận công khai';
+  $('result').textContent=lot?'Đã nhận mã '+lot+'. Hiện chưa có bản ghi công khai đã được HTX xác nhận cho mã này. Vui lòng liên hệ HTX để xác minh trước khi sử dụng thông tin lô.':'Chưa chọn mã lô. Nhập mã lô hoặc quét QR riêng trên sản phẩm để tra cứu.';
+  if(lot)$('lot-input').value=lot;
+ }
+ if(lotParam)showLot(cleanLot(lotParam));
+ $('make').addEventListener('click',function(){
+  const lot=cleanLot($('lot-input').value);
+  if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)){alert('Mã lô chưa đúng định dạng. Vui lòng kiểm tra, ví dụ KN-DB-TP-202612-001.');return;}
+  if(!window.QRCode){alert('Thư viện QR chưa tải được. Hãy tải lại trang khi có Internet.');return;}
+  const url=new URL(location.href);url.search='';url.searchParams.set('lot',lot);
+  $('qr').innerHTML='';
+  new QRCode($('qr'),{text:url.toString(),width:210,height:210,colorDark:'#173f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  $('target').textContent=url.toString();$('download').disabled=false;showLot(lot);
+ });
+ $('download').addEventListener('click',function(){
+  const canvas=$('qr').querySelector('canvas'),img=$('qr').querySelector('img');
+  const src=canvas?canvas.toDataURL('image/png'):img?img.src:null;
+  if(!src){alert('Chưa có QR để tải.');return;}
+  const a=document.createElement('a');a.href=src;a.download='QR-'+(cleanLot($('lot-input').value)||'DAI-BI-LANG-HO')+'.png';a.click();
+ });
+})();
+</script>
+</body></html>
