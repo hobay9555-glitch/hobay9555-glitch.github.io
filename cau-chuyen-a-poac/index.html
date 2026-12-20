@@ -19,6 +19,9 @@ footer{text-align:center;background:#102f20;color:#e8eee7;padding:24px;font:13px
 @media(max-width:600px){body{font-size:16px}.story{padding:25px 20px}main{margin:18px auto}}
 /* Đồng bộ toàn bộ kiểu chữ trên trang: Times New Roman, kể cả menu, ghi chú và chân trang */
 body, body *{font-family:"Times New Roman",Times,serif !important}
+/* Ngăn trình duyệt kéo giãn khoảng trắng/chữ trong đoạn văn tiếng Việt */
+.story p,.story .note,.story li{ text-align:left !important; letter-spacing:normal !important; word-spacing:normal !important; text-justify:auto !important; white-space:normal !important; hyphens:none !important; }
+.story p{font-size:17px;line-height:1.85;}
 body{font-size:17px;line-height:1.9}
 header a{font-size:14px}
 .note{font-size:15px;line-height:1.8}
