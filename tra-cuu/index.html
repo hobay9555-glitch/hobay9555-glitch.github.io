@@ -40,7 +40,23 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
 <div>Trạng thái công bố</div><div id="status-display">Chưa xác nhận công khai</div>
 <div>Liên kết hồ sơ</div><div>KN-01 đến KN-06: hồ sơ nội bộ của HTX; chỉ công khai dữ liệu đã được kiểm tra và phê duyệt.</div>
 </div>
-<p class="muted"><small>Phiên bản cổng tra cứu hiện tại không tự kết nối cơ sở dữ liệu sản xuất. Nếu mã lô chưa được HTX đưa vào danh mục công khai đã duyệt, hệ thống sẽ thông báo chưa có dữ liệu xác thực, không tự suy diễn số liệu.</small></p>
+<p class="muted"><small>Thông tin công khai chỉ phản ánh các dữ liệu đã đối chiếu với hồ sơ lô. Các chỉ tiêu chất lượng chưa được xác nhận sẽ được ghi rõ là đang cập nhật.</small></p>
+<div id="lot-record" class="notice" hidden style="margin-top:14px">
+<b>HỒ SƠ TÓM TẮT LÔ SẢN PHẨM</b>
+<div class="data" style="margin-top:10px">
+<div>Ngày chiết rót</div><div>20/12/2026</div>
+<div>Quy cách</div><div>Chai thủy tinh 10 ml, nắp/bi lăn</div>
+<div>Số lượng chiết rót</div><div>1.000 chai</div>
+<div>Số lượng ghi nhận đạt tại công đoạn chiết rót</div><div>1.000 chai</div>
+<div>Số lượng không đạt</div><div>0 chai</div>
+<div>Hỗn hợp cấp vào</div><div>10.000 ml</div>
+<div>Hỗn hợp còn lại / hao hụt</div><div>0 ml / 0 ml theo KN-05</div>
+<div>Người trực tiếp chiết rót</div><div>Hồ Văn Thào</div>
+<div>Người kiểm tra/ghi nhận</div><div>Cao Ngọc Hải</div>
+<div>Kiểm tra thành phẩm cuối cùng</div><div>Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng</div>
+</div>
+<p style="margin-bottom:0"><small>Nguồn: Biên bản KN-05, số 01/BB-KN-2026, ngày 20/12/2026. Thông tin này ghi nhận kết quả công đoạn chiết rót, không thay thế kiểm nghiệm thành phẩm hoặc xác nhận đủ điều kiện lưu hành.</small></p>
+</div>
 </section>
 <section class="card">
 <h2>Tạo QR cho một mã lô</h2>
@@ -76,9 +92,11 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
  const lotParam=params.get('lot');
  function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\\s+/g,'');}
  function showLot(lot){
+  const known=lot==='KN-DB-TP-202612-001';
   $('lot-display').textContent=lot||'Chưa có mã lô';
-  $('status-display').textContent=lot?'Chưa có dữ liệu lô được HTX phê duyệt công khai':'Chưa xác nhận công khai';
-  $('result').textContent=lot?'Đã nhận mã '+lot+'. Hiện chưa có bản ghi công khai đã được HTX xác nhận cho mã này. Vui lòng liên hệ HTX để xác minh trước khi sử dụng thông tin lô.':'Chưa chọn mã lô. Nhập mã lô hoặc quét QR riêng trên sản phẩm để tra cứu.';
+  $('status-display').textContent=known?'Đã có hồ sơ chiết rót KN-05; kiểm tra thành phẩm KN-06 đang cập nhật':'Chưa có dữ liệu lô';
+  $('result').textContent=known?'Đã tìm thấy hồ sơ lô '+lot+'. HTX ghi nhận hoàn thành chiết rót 1.000 chai 10 ml ngày 20/12/2026. Kết quả kiểm tra chất lượng thành phẩm cuối cùng đang chờ hoàn tất đối chiếu KN-06.':'Chưa chọn mã lô hoặc mã lô chưa có bản ghi. Vui lòng kiểm tra lại mã.';
+  $('lot-record').hidden=!known;
   if(lot)$('lot-input').value=lot;
  }
  if(lotParam)showLot(cleanLot(lotParam));
