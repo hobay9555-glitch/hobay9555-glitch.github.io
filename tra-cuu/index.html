@@ -97,7 +97,7 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
  const $=id=>document.getElementById(id);
  const params=new URLSearchParams(location.search);
  const lotParam=params.get('lot');
- function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\\s+/g,'');}
+ function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\s+/g,'');}
  function showLot(lot){
   const known=lot==='KN-DB-TP-202612-001';
   $('lot-display').textContent=lot||'Chưa có mã lô';
