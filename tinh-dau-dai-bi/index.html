@@ -36,6 +36,22 @@ table{font-size:16px}
 .alert,.good{font-size:16px}
 @media(max-width:620px){body{font-size:16px}h2{font-size:21px}.hero h2{font-size:25px}table{font-size:14px}.alert,.good{font-size:15px}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero h2{font-size:24px}td,th{padding:8px;font-size:13px}}
+
+.order-card{border-top:4px solid var(--gold)}
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.order-form label{display:block;font-weight:700;color:var(--g);font-size:15px}
+.order-form input,.order-form textarea,.order-form select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #cfd7cc;border-radius:7px;background:#fff;font:16px "Times New Roman",Times,serif;color:var(--ink)}
+.order-form textarea{min-height:82px;resize:vertical}
+.order-form .wide{grid-column:1/-1}
+.qty-row{display:flex;gap:10px;align-items:center}.qty-row input{max-width:110px}
+.order-total{background:#f7f1df;border:1px solid #e3d4ad;padding:14px;border-radius:8px;font-size:17px}
+.order-total strong{font-size:24px;color:var(--g)}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.order-btn{border:0;border-radius:7px;padding:13px 18px;font:700 17px "Times New Roman",Times,serif;text-decoration:none;cursor:pointer;display:inline-block}
+.order-zalo{background:#0877e8;color:white}.order-copy{background:#e9e3d4;color:#24382b}
+.order-note{font-size:14px;color:#657065}
+@media(max-width:620px){.order-form{grid-template-columns:1fr}.order-form .wide{grid-column:auto}.order-actions>*{width:100%;text-align:center}}
+
 </style>
 </head>
 <body>
@@ -43,6 +59,25 @@ table{font-size:16px}
 <main>
 <a class="back" href="/">← Trở về Đại Bi Làng Ho</a>
 <section class="card hero"><span class="pill">THÔNG TIN SẢN PHẨM & TRUY XUẤT NGUỒN GỐC</span><h2>ĐẠI BI LÀNG HO – A POÁC</h2><p>Hành trình từ vùng nguyên liệu Làng Ho đến sản phẩm của HTX Kim Ngân.</p><p><b>Quy cách:</b> chai thủy tinh hổ phách 10 ml, đầu bi lăn.</p><p class="price">Giá bán niêm yết: <strong>130.000 đồng / lọ 10 ml</strong></p><p><a href="/cau-chuyen-a-poac/">Đọc câu chuyện thương hiệu A Poác – Tiếng gọi còn vang giữa đại ngàn →</a></p></section>
+
+<section class="card order-card" id="dat-hang">
+<h2>Đặt mua Tinh dầu Đại Bi Làng Ho</h2>
+<p>Giá niêm yết: <b style="color:#173f2b;font-size:22px">130.000 đồng / lọ 10 ml</b></p>
+<p>Điền thông tin bên dưới để tạo nội dung đơn đặt hàng. HTX sẽ tiếp nhận qua Zalo và liên hệ xác nhận số lượng, phí vận chuyển, hình thức thanh toán trước khi chốt đơn.</p>
+<form class="order-form" id="order-form">
+<label>Họ và tên người nhận *<input id="buyer-name" name="name" autocomplete="name" required maxlength="100" placeholder="Nhập họ tên"></label>
+<label>Số điện thoại liên hệ *<input id="buyer-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+(). -]{9,20}" maxlength="20" placeholder="Số điện thoại nhận hàng"></label>
+<label class="wide">Địa chỉ nhận hàng *<input id="buyer-address" name="address" autocomplete="street-address" required maxlength="220" placeholder="Thôn/bản, xã, huyện, tỉnh"></label>
+<label>Số lượng (lọ 10 ml) *<div class="qty-row"><input id="buyer-qty" name="quantity" type="number" min="1" max="500" step="1" value="1" required></div></label>
+<label>Hình thức nhận hàng<select id="delivery-method"><option value="Giao hàng đến địa chỉ">Giao hàng đến địa chỉ</option><option value="Nhận trực tiếp tại HTX (cần hẹn trước)">Nhận trực tiếp tại HTX (cần hẹn trước)</option></select></label>
+<label class="wide">Ghi chú đơn hàng<textarea id="buyer-note" maxlength="500" placeholder="Thời gian nhận hàng hoặc yêu cầu khác (nếu có)"></textarea></label>
+<div class="order-total wide">Tạm tính tiền sản phẩm: <strong id="order-total">130.000 đồng</strong><br><span class="order-note">Chưa bao gồm phí vận chuyển. HTX xác nhận tổng thanh toán trước khi giao hàng.</span></div>
+<div class="order-actions wide"><button class="order-btn order-zalo" type="submit">Tạo nội dung đơn & mở Zalo HTX</button><button class="order-btn order-copy" id="copy-order" type="button">Sao chép nội dung đơn</button></div>
+</form>
+<p class="order-note">Thông tin đặt hàng chỉ được gửi khi người mua chủ động bấm nút Zalo hoặc tự gửi nội dung đã sao chép. Trang web hiện không tự thu thập/lưu thông tin cá nhân và chưa tự động xác nhận đơn, thanh toán hay vận chuyển.</p>
+<div class="good"><b>Đặt hàng qua Facebook Messenger:</b> HTX sẽ tích hợp nút nhắn tin trực tiếp sau khi có đường dẫn trang Facebook chính thức (dạng <code>m.me/ten-trang</code>). Không dùng đường dẫn giả để tránh gửi nhầm đơn hàng.</div>
+</section>
+
 <section class="card product-photo"><img src="/assets/tinh-dau-dai-bi-thuc-te.webp" alt="Ảnh thực tế các chai Tinh dầu Đại Bi 10 ml của HTX Nông nghiệp và Dược liệu Sạch Kim Ngân" loading="lazy" decoding="async"><p><small>Ảnh sản phẩm do HTX cung cấp.</small></p></section>
 <section class="card"><h2>1. Thông tin chủ thể và sản phẩm</h2>
 <div class="grid">
@@ -134,6 +169,37 @@ table{font-size:16px}
    const a=document.createElement('a');a.href=data;a.download='QR-THONG-TIN-SAN-PHAM-DAI-BI-LANG-HO-10ML.png';a.click();
   });
  }else if(box){box.textContent='Không tải được thư viện QR. Vui lòng tải lại trang khi có kết nối Internet.';}
+})();
+</script>
+<script>
+(function(){
+ const price=130000, qty=document.getElementById('buyer-qty'), total=document.getElementById('order-total');
+ const fmt=n=>new Intl.NumberFormat('vi-VN').format(n)+' đồng';
+ function orderText(){
+  const q=Math.max(1,Math.min(500,parseInt(qty.value||'1',10)));
+  const val=id=>document.getElementById(id).value.trim();
+  return 'ĐƠN ĐẶT HÀNG – TINH DẦU ĐẠI BI LÀNG HO\\n'+
+   'Sản phẩm: Tinh dầu Đại Bi 10 ml\\nGiá niêm yết: 130.000 đồng/lọ\\n'+
+   'Số lượng: '+q+' lọ\\nTạm tính: '+fmt(q*price)+' (chưa gồm phí vận chuyển)\\n'+
+   'Người nhận: '+val('buyer-name')+'\\nĐiện thoại: '+val('buyer-phone')+'\\n'+
+   'Địa chỉ: '+val('buyer-address')+'\\nHình thức nhận: '+document.getElementById('delivery-method').value+'\\n'+
+   'Ghi chú: '+(val('buyer-note')||'Không có')+'\\n'+
+   'Đề nghị HTX xác nhận tồn kho, phí vận chuyển và tổng thanh toán trước khi chốt đơn.';
+ }
+ function update(){const q=Math.max(1,Math.min(500,parseInt(qty.value||'1',10)));total.textContent=fmt(q*price);}
+ qty.addEventListener('input',update);update();
+ document.getElementById('copy-order').addEventListener('click',async()=>{
+  const form=document.getElementById('order-form');if(!form.reportValidity())return;
+  try{await navigator.clipboard.writeText(orderText());alert('Đã sao chép nội dung đơn hàng. Mở Zalo HTX và dán nội dung để gửi.');}
+  catch(e){window.prompt('Sao chép nội dung đơn hàng:',orderText());}
+ });
+ document.getElementById('order-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!e.currentTarget.reportValidity())return;
+  const text=orderText();
+  try{navigator.clipboard.writeText(text);}catch(e){}
+  window.open('https://zalo.me/0859284568','_blank','noopener');
+  alert('Đã tạo nội dung đơn hàng. Nếu chưa tự sao chép, hãy bấm “Sao chép nội dung đơn”, sau đó dán vào cuộc trò chuyện Zalo với HTX để gửi. Đơn chỉ được xác nhận sau khi HTX phản hồi.');
+ });
 })();
 </script>
 </body></html>
