@@ -104,18 +104,18 @@ function renderOrders(rows){
 }
 async function loadOrders(){
  message('dashboard-message','Đang tải đơn hàng...');
- let query=supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
- const status=$('filter-status').value;if(status)query=query.eq('status',status);
- const term=$('search').value.trim().replace(/[,%()]/g,' ');
- if(term)query=query.or('order_code.ilike.%'+term+'%,customer_name.ilike.%'+term+'%,phone.ilike.%'+term+'%');
- const {data,error}=await query;
+ const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
  if(error){message('dashboard-message','Không tải được dữ liệu: '+error.message,true);return;}
  allOrders=data||[];
  $('count-all').textContent=allOrders.length;
  $('count-pending').textContent=allOrders.filter(x=>x.status==='Chờ HTX xác nhận').length;
  $('count-confirmed').textContent=allOrders.filter(x=>x.status==='Đã xác nhận').length;
  $('count-done').textContent=allOrders.filter(x=>x.status==='Hoàn thành').length;
- renderOrders(allOrders);message('dashboard-message','Đã tải '+allOrders.length+' đơn hàng gần nhất.');
+ const status=$('filter-status').value;
+ const term=$('search').value.trim().toLocaleLowerCase('vi');
+ const visible=allOrders.filter(o=>(!status||o.status===status)&&(!term||[o.order_code,o.customer_name,o.phone].some(v=>String(v||'').toLocaleLowerCase('vi').includes(term))));
+ renderOrders(visible);
+ message('dashboard-message','Đã tải '+allOrders.length+' đơn mới nhất; đang hiển thị '+visible.length+' đơn phù hợp.');
 }
 async function saveOrder(id,changes){
  const {error}=await supabase.from('orders').update(changes).eq('id',id);
