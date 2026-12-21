@@ -15,7 +15,7 @@ textarea{min-height:65px;resize:vertical}
 button,.btn{border:0;border-radius:7px;background:var(--g);color:white;padding:11px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 button.secondary{background:#e8eee7;color:#23442e}button:disabled{opacity:.55;cursor:wait}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolbar{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
-.hidden{display:none!important}.status{font-weight:700;padding:4px 9px;border-radius:20px;background:#f3ecd6;display:inline-block;font-size:12px}
+.hidden{display:none!important}.wide{grid-column:1/-1}.policy-label{display:flex;align-items:flex-start;gap:9px}.policy-label input{display:inline-block;width:auto;margin-top:5px;flex:0 0 auto}.status{font-weight:700;padding:4px 9px;border-radius:20px;background:#f3ecd6;display:inline-block;font-size:12px}
 .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:13px;background:#f7faf6;border:1px solid var(--line);border-radius:9px}.stat b{display:block;color:var(--g);font-size:22px}
 .order{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:#fff}.order-head{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}.code{font-weight:800;color:var(--g);font-size:17px}
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:12px 0}.details div{overflow-wrap:anywhere}.details b{color:#526255}
@@ -150,8 +150,11 @@ async function saveOrder(id,changes){
  message('dashboard-message','Đã cập nhật đơn hàng.');await loadOrders();
 }
 function exportCsv(){
+ const status=$('filter-status').value;
+ const term=$('search').value.trim().toLocaleLowerCase('vi');
+ const selected=allOrders.filter(o=>(!status||o.status===status)&&(!term||[o.order_code,o.customer_name,o.phone].some(v=>String(v||'').toLocaleLowerCase('vi').includes(term))));
  const cols=['order_code','created_at','customer_name','phone','address','quantity','unit_price','subtotal','shipping_fee','status','payment_status','delivery_method','source','note','internal_note'];
- const csv='\uFEFF'+[cols,...allOrders.map(o=>cols.map(k=>o[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const csv='\uFEFF'+[cols,...selected.map(o=>cols.map(k=>o[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Don-hang-HTX-Kim-Ngan-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
 }
 function formValue(id){return $(id).value.trim();}
