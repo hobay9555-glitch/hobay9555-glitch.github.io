@@ -104,7 +104,7 @@ function renderOrders(rows){
 }
 async function loadOrders(){
  message('dashboard-message','Đang tải đơn hàng...');
- let query=supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(300);
+ let query=supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
  const status=$('filter-status').value;if(status)query=query.eq('status',status);
  const term=$('search').value.trim().replace(/[,%()]/g,' ');
  if(term)query=query.or('order_code.ilike.%'+term+'%,customer_name.ilike.%'+term+'%,phone.ilike.%'+term+'%');
