@@ -20,7 +20,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}input{width:100%;padding:1
 button,.button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:12px 17px;font-weight:700;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
 button.secondary{background:#e9efe7;color:var(--green)}button:focus,input:focus,a:focus{outline:3px solid #d7bd78;outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qrbox{min-height:235px;display:grid;place-items:center;background:#fff;border:1px dashed #b9c6b8;border-radius:10px;padding:12px}.qrbox img,.qrbox canvas{max-width:100%;height:auto}
-.data{display:grid;grid-template-columns:180px 1fr;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}.data div{padding:10px 12px;border-bottom:1px solid var(--line)}.data div:nth-child(odd){background:#f2f5ef;font-weight:700;color:var(--green)}
+.product-evidence{display:block;width:min(100%,420px);height:auto;margin:14px auto;border-radius:10px;border:1px solid var(--line)}.data{display:grid;grid-template-columns:180px 1fr;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}.data div{padding:10px 12px;border-bottom:1px solid var(--line)}.data div:nth-child(odd){background:#f2f5ef;font-weight:700;color:var(--green)}
 small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-align:center;padding:22px;font-size:13px;margin-top:30px}
 @media(max-width:650px){.row{grid-template-columns:1fr}.card{padding:17px}.data{grid-template-columns:1fr}.data div:nth-child(odd){border-bottom:0;padding-bottom:2px}.data div:nth-child(even){padding-top:3px}}
 </style>
@@ -32,71 +32,145 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
 <section class="card">
 <h2>Cổng tra cứu mã lô sản phẩm</h2>
 <p class="lead">Tra cứu thông tin công khai theo mã lô thành phẩm do HTX quản lý. Mã lô nội bộ và QR website không đồng nghĩa với UID quốc gia.</p>
-<div id="result" class="notice" role="status">Chưa chọn mã lô. Nhập mã lô hoặc quét QR riêng trên sản phẩm để tra cứu.</div>
+<section class="card">
+<h2>Cổng tra cứu mã lô sản phẩm</h2>
+<p class="lead">Tra cứu dữ liệu công khai được HTX phê duyệt theo mã lô. Mã lô nội bộ và QR website không đồng nghĩa với mã UID quốc gia.</p>
+<div id="result" class="notice" role="status">Đang kết nối dữ liệu truy xuất của HTX...</div>
 <div class="data" style="margin-top:16px">
 <div>Chủ thể</div><div>HTX Nông nghiệp và Dược liệu Sạch Kim Ngân</div>
-<div>Sản phẩm</div><div>Tinh dầu Đại Bi Làng Ho – thông tin thành phần theo nhãn và hồ sơ lô đã duyệt</div>
+<div>Sản phẩm</div><div>Tinh dầu Đại Bi Làng Ho 10 ml</div>
 <div>Mã lô thành phẩm</div><div id="lot-display">Chưa có mã lô</div>
-<div>Trạng thái công bố</div><div id="status-display">Chưa xác nhận công khai</div>
-<div>Liên kết hồ sơ</div><div>KN-01 đến KN-06: hồ sơ nội bộ của HTX; chỉ công khai dữ liệu đã được kiểm tra và phê duyệt.</div>
+<div>Trạng thái công bố</div><div id="status-display">Đang kiểm tra dữ liệu</div>
+<div>Ngày công khai</div><div id="published-display">—</div>
 </div>
-<p class="muted"><small>Phiên bản cổng tra cứu hiện tại không tự kết nối cơ sở dữ liệu sản xuất. Nếu mã lô chưa được HTX đưa vào danh mục công khai đã duyệt, hệ thống sẽ thông báo chưa có dữ liệu xác thực, không tự suy diễn số liệu.</small></p>
-</section>
+<p class="muted"><small>Trang này chỉ hiển thị các trường dữ liệu đã được HTX đưa vào danh mục công khai. Hồ sơ gốc có chữ ký, thông tin nhân sự và chứng từ nội bộ không được công khai.</small></p>
+<div id="lot-record" class="notice" hidden style="margin-top:14px">
+<b>HỒ SƠ TÓM TẮT LÔ SẢN PHẨM</b>
+<img class="product-evidence" src="/assets/tinh-dau-dai-bi-thuc-te.webp" alt="Ảnh thực tế sản phẩm Đại Bi Làng Ho 10 ml do HTX cung cấp" loading="lazy" decoding="async">
+<div class="data" style="margin-top:10px">
+<div>Nguồn nguyên liệu</div><div id="lot-origin">—</div>
+<div>Khối lượng nguyên liệu ghi nhận</div><div id="lot-raw">—</div>
+<div>Số mẻ chưng cất</div><div id="lot-runs">—</div>
+<div>Thời gian chưng cất</div><div id="lot-period">—</div>
+<div>Lượng tinh dầu thu hồi ghi nhận</div><div id="lot-oil">—</div>
+<div>Công thức theo hồ sơ HTX</div><div id="lot-formula">—</div>
+<div>Ngày đóng gói</div><div id="lot-pack-date">—</div>
+<div>Quy cách</div><div id="lot-size">—</div>
+<div>Số lượng chai ghi nhận</div><div id="lot-bottles">—</div>
+<div>Số lượng đạt tại công đoạn chiết rót</div><div id="lot-good">—</div>
+<div>Số lượng không đạt tại công đoạn chiết rót</div><div id="lot-reject">—</div>
+<div>Trạng thái chất lượng thành phẩm</div><div id="lot-quality">—</div>
+<div>Ghi chú công khai</div><div id="lot-note">—</div>
+</div>
+<div class="notice" style="margin-top:14px"><b>Đặt mua sản phẩm:</b> <a href="/tinh-dau-dai-bi/#dat-hang">Mở biểu mẫu đặt hàng – 130.000 đồng/lọ 10 ml</a> · <a href="https://zalo.me/0859284568" target="_blank" rel="noopener">Zalo HTX</a> · <a href="https://m.me/61584878549355" target="_blank" rel="noopener">Messenger HTX</a>.</div>
+<p class="muted"><small>Dữ liệu công khai không thay thế phiếu kiểm nghiệm, hồ sơ chất lượng, hồ sơ pháp lý hoặc chứng nhận của cơ quan có thẩm quyền.</small></p>
+</div></section>
 <section class="card">
-<h2>Tạo QR cho một mã lô</h2>
-<p class="lead">Dùng công cụ này để tạo QR dẫn thẳng tới trang tra cứu của mã lô. Chỉ in và dán lên sản phẩm sau khi mã lô, hồ sơ KN-01–KN-06 và dữ liệu công khai đã được HTX phê duyệt.</p>
+<h2>Tạo QR cho một mã lô đã công khai</h2>
+<p class="lead">Chỉ tạo QR sau khi hệ thống xác nhận mã lô đã được HTX phê duyệt công khai. QR chỉ dẫn tới trang tra cứu, không tự chứng minh chất lượng hay nguồn gốc.</p>
 <label for="lot-input">Mã lô thành phẩm</label>
 <input id="lot-input" type="text" maxlength="60" placeholder="Ví dụ: KN-DB-TP-202612-001" autocomplete="off">
-<button id="make" type="button">Tạo QR cho mã lô</button>
+<button id="make" type="button">Kiểm tra mã lô và tạo QR</button>
 <button id="download" class="secondary" type="button" disabled>Tải ảnh QR PNG</button>
 <div class="row" style="margin-top:18px">
-<div><div id="qr" class="qrbox"><span class="muted">QR sẽ hiển thị tại đây</span></div></div>
-<div><b>Đường dẫn tra cứu được mã hóa</b><p id="target" style="overflow-wrap:anywhere" class="muted">Chưa tạo</p><div class="notice">Lưu ý: QR chỉ là phương tiện mở đường dẫn. QR không chứng minh chất lượng, nguồn gốc hoặc tình trạng pháp lý của sản phẩm.</div></div>
-</div>
-</section>
-<section class="card">
-<h2>Chuỗi hồ sơ nội bộ đã thiết lập</h2>
-<div class="data">
+<div><div id="qr" class="qrbox"><span class="muted">QR sẽ hiển thị sau khi mã lô được xác nhận công khai</span></div></div>
+<div><b>Đường dẫn tra cứu được mã hóa</b><p id="target" style="overflow-wrap:anywhere" class="muted">Chưa tạo</p></div>
+</div></section>
+<section class="card"><h2>Chuỗi hồ sơ nội bộ của HTX</h2><div class="data">
 <div>KN-01</div><div>Tiếp nhận, xác nhận nguồn nguyên liệu</div>
 <div>KN-02</div><div>Chưng cất và thu hồi tinh dầu</div>
 <div>KN-03</div><div>Kiểm tra tinh dầu sau chưng cất</div>
 <div>KN-04</div><div>Phối trộn – áp dụng khi có công đoạn phối trộn</div>
 <div>KN-05</div><div>Chiết rót, đóng chai và đóng gói</div>
 <div>KN-06</div><div>Kiểm tra chất lượng thành phẩm</div>
-</div>
-<p class="muted">Trang web không thay thế hồ sơ gốc có chữ ký, nhật ký sản xuất, phiếu kiểm nghiệm hoặc các nghĩa vụ pháp lý khác. Dữ liệu cá nhân, chữ ký và chứng từ mật không được công khai trên trang tra cứu.</p>
-</section>
+</div><p class="muted">Không công khai dữ liệu cá nhân, chữ ký và chứng từ nội bộ. Trang tra cứu chỉ phản ánh dữ liệu đã được người có trách nhiệm phê duyệt.</p></section>
 </main>
 <footer><b>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</b><br>Bản Làng Ho · Xã Kim Ngân · Tỉnh Quảng Trị</footer>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
  const $=id=>document.getElementById(id);
+ const SUPABASE_URL='https://hbyunrlgfmmeeksixdjn.supabase.co';
+ const PUBLISHABLE_KEY='sb_publishable_vbyP3ZqOniF1EsmUkFdJLA_TTn2tUlm';
  const params=new URLSearchParams(location.search);
- const lotParam=params.get('lot');
- function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\\s+/g,'');}
- function showLot(lot){
-  $('lot-display').textContent=lot||'Chưa có mã lô';
-  $('status-display').textContent=lot?'Chưa có dữ liệu lô được HTX phê duyệt công khai':'Chưa xác nhận công khai';
-  $('result').textContent=lot?'Đã nhận mã '+lot+'. Hiện chưa có bản ghi công khai đã được HTX xác nhận cho mã này. Vui lòng liên hệ HTX để xác minh trước khi sử dụng thông tin lô.':'Chưa chọn mã lô. Nhập mã lô hoặc quét QR riêng trên sản phẩm để tra cứu.';
-  if(lot)$('lot-input').value=lot;
+ let currentPublishedLot=null;
+ const fmtNumber=v=>v==null||v===''?'—':new Intl.NumberFormat('vi-VN').format(Number(v));
+ const fmtDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('vi-VN'):'—';
+ function cleanLot(v){return (v||'').trim().toUpperCase().replace(/\s+/g,'');}
+ function setText(id,value){$(id).textContent=value==null||value===''?'—':String(value);}
+ function showMessage(text,error=false){$('result').textContent=text;$('result').classList.toggle('error',error);}
+ async function fetchPublishedLot(lot){
+  if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)) return null;
+  const select='lot_code,product_name,origin,raw_material_kg,distillation_runs,distillation_period,essential_oil_output_ml,formula_summary,packaging_date,bottle_count,bottle_size_ml,filling_good_bottles,filling_rejected_bottles,final_quality_status,public_note,published_at';
+  const url=SUPABASE_URL+'/rest/v1/traceability_batches?select='+select+'&lot_code=eq.'+encodeURIComponent(lot)+'&is_published=eq.true&limit=1';
+  const response=await fetch(url,{headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+PUBLISHABLE_KEY}});
+  if(!response.ok) throw new Error('Hệ thống tra cứu chưa phản hồi. Vui lòng thử lại.');
+  const rows=await response.json();
+  return rows[0]||null;
  }
- if(lotParam)showLot(cleanLot(lotParam));
- $('make').addEventListener('click',function(){
+ function renderLot(row){
+  currentPublishedLot=row;
+  $('lot-record').hidden=!row;
+  $('lot-display').textContent=row?row.lot_code:($('lot-input').value||'Chưa có mã lô');
+  $('status-display').textContent=row?'Thông tin lô đã được HTX phê duyệt công khai':'Chưa có dữ liệu công khai';
+  $('published-display').textContent=row&&row.published_at?new Date(row.published_at).toLocaleString('vi-VN'):'—';
+  if(!row)return;
+  setText('lot-origin',row.origin);
+  setText('lot-raw',fmtNumber(row.raw_material_kg)+' kg');
+  setText('lot-runs',fmtNumber(row.distillation_runs)+' mẻ');
+  setText('lot-period',row.distillation_period);
+  setText('lot-oil',fmtNumber(row.essential_oil_output_ml)+' ml');
+  setText('lot-formula',row.formula_summary);
+  setText('lot-pack-date',fmtDate(row.packaging_date));
+  setText('lot-size',row.bottle_size_ml?fmtNumber(row.bottle_size_ml)+' ml/chai':'—');
+  setText('lot-bottles',fmtNumber(row.bottle_count)+' chai');
+  setText('lot-good',fmtNumber(row.filling_good_bottles)+' chai');
+  setText('lot-reject',fmtNumber(row.filling_rejected_bottles)+' chai');
+  setText('lot-quality',row.final_quality_status);
+  setText('lot-note',row.public_note);
+ }
+ async function lookup(lot){
+  const normalized=cleanLot(lot);
+  $('download').disabled=true;
+  $('qr').innerHTML='<span class="muted">Đang kiểm tra trạng thái công khai…</span>';
+  $('target').textContent='Chưa tạo';
+  if(!normalized){renderLot(null);showMessage('Nhập mã lô để tra cứu thông tin đã được HTX phê duyệt.');return null;}
+  $('lot-input').value=normalized;$('lot-display').textContent=normalized;
+  showMessage('Đang tra cứu mã lô '+normalized+'…');
+  try{
+   const row=await fetchPublishedLot(normalized);
+   renderLot(row);
+   if(!row){
+    showMessage('Mã lô này chưa có dữ liệu được HTX phê duyệt công khai. Vui lòng liên hệ HTX qua Zalo 0859 284 568 để được hỗ trợ.');
+    $('qr').innerHTML='<span class="muted">Chưa thể tạo QR: mã lô chưa được công khai</span>';
+    return null;
+   }
+   showMessage('Đã tìm thấy hồ sơ truy xuất công khai cho mã lô '+normalized+'.');
+   return row;
+  }catch(e){
+   renderLot(null);showMessage(e.message||'Không kết nối được hệ thống tra cứu.',true);return null;
+  }
+ }
+ async function makeQr(){
   const lot=cleanLot($('lot-input').value);
-  if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)){alert('Mã lô chưa đúng định dạng. Vui lòng kiểm tra, ví dụ KN-DB-TP-202612-001.');return;}
-  if(!window.QRCode){alert('Thư viện QR chưa tải được. Hãy tải lại trang khi có Internet.');return;}
-  const url=new URL(location.href);url.search='';url.searchParams.set('lot',lot);
+  const row=await lookup(lot);
+  if(!row)return;
+  if(!window.QRCode){showMessage('Thư viện tạo QR chưa tải được. Vui lòng tải lại trang khi có Internet.',true);return;}
+  const url=new URL(location.pathname,location.origin);url.searchParams.set('lot',row.lot_code);
   $('qr').innerHTML='';
   new QRCode($('qr'),{text:url.toString(),width:210,height:210,colorDark:'#173f2b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
-  $('target').textContent=url.toString();$('download').disabled=false;showLot(lot);
- });
+  $('target').textContent=url.toString();$('download').disabled=false;
+ }
+ $('make').addEventListener('click',makeQr);
  $('download').addEventListener('click',function(){
   const canvas=$('qr').querySelector('canvas'),img=$('qr').querySelector('img');
   const src=canvas?canvas.toDataURL('image/png'):img?img.src:null;
-  if(!src){alert('Chưa có QR để tải.');return;}
+  if(!src){alert('Chưa có QR hợp lệ để tải.');return;}
   const a=document.createElement('a');a.href=src;a.download='QR-'+(cleanLot($('lot-input').value)||'DAI-BI-LANG-HO')+'.png';a.click();
  });
+ const lotParam=params.get('lot');
+ if(lotParam){$('lot-input').value=cleanLot(lotParam);lookup(lotParam);}
+ else {renderLot(null);showMessage('Nhập mã lô để tra cứu dữ liệu đã được HTX phê duyệt công khai.');}
 })();
 </script>
 </body></html>

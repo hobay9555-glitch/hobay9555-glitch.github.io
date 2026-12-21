@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#173f2b">
+<title>Quản trị đơn hàng | HTX Kim Ngân</title>
+<style>
+:root{--g:#173f2b;--g2:#285b3b;--gold:#c6a45c;--bg:#f3f6f1;--ink:#26352b;--muted:#667568;--line:#e1e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(130deg,#102f20,#285b3b);color:white;padding:22px 16px;border-bottom:4px solid var(--gold)}
+header .inner,main{max-width:1120px;margin:auto}header strong{font-size:20px;letter-spacing:.3px}header p{margin:5px 0 0;color:#e1e8df;font-size:13px}
+main{padding:24px 16px 48px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #183a260b}
+h1,h2{color:var(--g);margin:0 0 13px}h1{font-size:23px}h2{font-size:19px}
+label{display:block;font-weight:700;font-size:14px;color:var(--g);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;padding:10px 11px;margin-top:5px;border:1px solid #cbd7ca;border-radius:7px;font:15px Arial,sans-serif;color:var(--ink);background:#fff}
+textarea{min-height:65px;resize:vertical}
+button,.btn{border:0;border-radius:7px;background:var(--g);color:white;padding:11px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e8eee7;color:#23442e}button:disabled{opacity:.55;cursor:wait}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolbar{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+.hidden{display:none!important}.status{font-weight:700;padding:4px 9px;border-radius:20px;background:#f3ecd6;display:inline-block;font-size:12px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:13px;background:#f7faf6;border:1px solid var(--line);border-radius:9px}.stat b{display:block;color:var(--g);font-size:22px}
+.order{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:#fff}.order-head{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}.code{font-weight:800;color:var(--g);font-size:17px}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:12px 0}.details div{overflow-wrap:anywhere}.details b{color:#526255}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.actions .note{grid-column:1/-1}
+.muted{color:var(--muted);font-size:13px}.message{padding:12px;border-radius:8px;background:#fff6df;color:#634f21;margin:10px 0}.message.error{background:#fff0ee;color:#8c3025}
+@media(max-width:700px){.row,.toolbar,.actions,.summary{grid-template-columns:1fr 1fr}.toolbar label:first-child,.actions .note{grid-column:1/-1}.details{grid-template-columns:1fr}}
+@media(max-width:440px){.row,.toolbar,.actions,.summary{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header><div class="inner"><strong>HTX NÔNG NGHIỆP VÀ DƯỢC LIỆU SẠCH KIM NGÂN</strong><p>KHU VỰC QUẢN TRỊ ĐƠN HÀNG · BẢN LÀNG HO – QUẢNG TRỊ</p></div></header>
+<main>
+<section id="login-panel" class="panel">
+<h1>Đăng nhập quản trị</h1>
+<p>Chỉ tài khoản đã được HTX cấp quyền mới được xem và xử lý đơn hàng. Không đăng ký tài khoản công khai tại trang này.</p>
+<div class="message">Lần đầu thiết lập: người quản trị HTX mở <a href="https://supabase.com/dashboard/project/hbyunrlgfmmeeksixdjn/auth/users" target="_blank" rel="noopener">danh sách người dùng Supabase</a>, tạo tài khoản email/mật khẩu cho người phụ trách. Sau đó mở thông tin người dùng, đặt <b>App Metadata</b> thành <code>{"role":"htx_admin"}</code> và lưu. Không đặt quyền này trong User Metadata. Sau đó quay lại đây để đăng nhập.</div>
+
+<form id="login-form" class="row">
+<label>Email quản trị<input id="email" type="email" autocomplete="username" required></label>
+<label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+<div><button type="submit">Đăng nhập</button></div>
+</form><div id="login-message" aria-live="polite"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="order-head"><div><h1>Quản lý đơn hàng tập trung</h1><div class="muted">Dữ liệu lấy trực tiếp từ cơ sở dữ liệu Supabase của HTX.</div></div><div><button id="refresh" class="secondary">Làm mới</button> <button id="logout">Đăng xuất</button></div></div>
+<div id="dashboard-message" aria-live="polite"></div>
+<div class="summary" style="margin-top:16px">
+<div class="stat"><span class="muted">Tổng đơn đang tải</span><b id="count-all">0</b></div>
+<div class="stat"><span class="muted">Chờ xác nhận</span><b id="count-pending">0</b></div>
+<div class="stat"><span class="muted">Đã xác nhận</span><b id="count-confirmed">0</b></div>
+<div class="stat"><span class="muted">Hoàn thành</span><b id="count-done">0</b></div>
+</div>
+</div>
+<div class="panel">
+<div class="toolbar">
+<label>Tìm theo mã đơn, tên hoặc điện thoại<input id="search" type="search" placeholder="Nhập thông tin cần tìm"></label>
+<label>Lọc trạng thái<select id="filter-status"><option value="">Tất cả trạng thái</option><option>Chờ HTX xác nhận</option><option>Đã xác nhận</option><option>Đang chuẩn bị hàng</option><option>Đang giao hàng</option><option>Hoàn thành</option><option>Đã hủy</option></select></label>
+<button id="export" class="secondary">Xuất CSV</button>
+</div>
+<div id="orders-list" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h2>Quản lý hồ sơ truy xuất theo lô</h2>
+<p class="muted">Tạo và cập nhật hồ sơ lô. Chỉ tích chọn “Công khai” sau khi đã đối chiếu chứng từ gốc và được người có trách nhiệm phê duyệt. Lô ở trạng thái bản nháp không hiển thị cho khách hàng.</p>
+<div id="batch-message" aria-live="polite"></div>
+<form id="batch-form" class="row">
+<label>Mã lô thành phẩm *<input id="batch-lot" required maxlength="60" placeholder="KN-DB-TP-202612-001"></label>
+<label>Tên sản phẩm<input id="batch-product" value="Tinh dầu Đại Bi Làng Ho 10 ml" maxlength="150"></label>
+<label class="wide">Nguồn nguyên liệu / vùng trồng<input id="batch-origin" value="Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị" maxlength="220"></label>
+<label>Khối lượng nguyên liệu (kg)<input id="batch-raw" type="number" min="0" step="0.01"></label>
+<label>Số mẻ chưng cất<input id="batch-runs" type="number" min="0" step="1"></label>
+<label>Thời gian chưng cất<input id="batch-period" maxlength="180" placeholder="Ví dụ: 01/12–19/12/2026"></label>
+<label>Lượng tinh dầu thu hồi (ml)<input id="batch-oil" type="number" min="0" step="0.01"></label>
+<label class="wide">Công thức / thành phần công khai<input id="batch-formula" maxlength="500" placeholder="Chỉ ghi theo công thức đã duyệt"></label>
+<label>Ngày đóng gói<input id="batch-pack-date" type="date"></label>
+<label>Số chai<input id="batch-bottles" type="number" min="0" step="1"></label>
+<label>Quy cách (ml/chai)<input id="batch-size" type="number" min="0.01" step="0.01" value="10"></label>
+<label>Số chai ghi nhận đạt tại chiết rót<input id="batch-good" type="number" min="0" step="1"></label>
+<label>Số chai ghi nhận không đạt tại chiết rót<input id="batch-reject" type="number" min="0" step="1"></label>
+<label class="wide">Trạng thái chất lượng thành phẩm<input id="batch-quality" maxlength="250" value="Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng"></label>
+<label class="wide">Ghi chú công khai (không ghi thông tin cá nhân/chữ ký)<textarea id="batch-note" maxlength="1000" placeholder="Thông tin cần lưu ý cho người tra cứu"></textarea></label>
+<label class="policy-label"><input id="batch-publish" type="checkbox"> Công khai lô này trên trang tra cứu sau khi đã kiểm tra và phê duyệt.</label>
+<div class="wide" style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="submit">Lưu hồ sơ lô</button><button id="batch-reset" type="button" class="secondary">Tạo hồ sơ mới / làm trống</button>
+</div>
+</form>
+<div id="batches-list" style="margin-top:20px" aria-live="polite"></div>
+</div>
+</section>
+<p class="muted"><a href="/tinh-dau-dai-bi/">← Trở về trang sản phẩm</a> · Giữ bí mật tài khoản quản trị và không chia sẻ thiết bị đã đăng nhập.</p>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/+esm';
+const SUPABASE_URL='https://hbyunrlgfmmeeksixdjn.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_vbyP3ZqOniF1EsmUkFdJLA_TTn2tUlm';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const statuses=['Chờ HTX xác nhận','Đã xác nhận','Đang chuẩn bị hàng','Đang giao hàng','Hoàn thành','Đã hủy'];
+const payments=['Chưa thanh toán','Đã thanh toán','Hoàn tiền'];
+let allOrders=[];
+function message(id,text,error=false){$(id).textContent=text;$(id).className=error?'message error':'message';$(id).classList.toggle('hidden',!text);}
+function showDashboard(show){$('login-panel').classList.toggle('hidden',show);$('dashboard').classList.toggle('hidden',!show);}
+function money(value){return new Intl.NumberFormat('vi-VN').format(Number(value)||0)+' đ';}
+function safeText(value){return value==null?'':String(value);}
+function optionList(values,selected){return values.map(v=>'<option value="'+v.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" '+(v===selected?'selected':'')+'>'+v+'</option>').join('');}
+function renderOrders(rows){
+ const root=$('orders-list');root.replaceChildren();
+ if(!rows.length){root.textContent='Chưa có đơn hàng phù hợp.';return;}
+ for(const o of rows){
+  const card=document.createElement('article');card.className='order';
+  const head=document.createElement('div');head.className='order-head';
+  const code=document.createElement('div');code.className='code';code.textContent=o.order_code+' · '+new Date(o.created_at).toLocaleString('vi-VN');
+  const st=document.createElement('span');st.className='status';st.textContent=o.status;
+  head.append(code,st);card.append(head);
+  const details=document.createElement('div');details.className='details';
+  const fields=[
+   ['Khách hàng',o.customer_name],['Điện thoại',o.phone],['Địa chỉ',o.address],
+   ['Sản phẩm','Tinh dầu Đại Bi Làng Ho 10 ml'],['Số lượng',o.quantity+' lọ'],['Tạm tính',money(o.subtotal)],
+   ['Phí vận chuyển',money(o.shipping_fee)],['Tổng dự kiến',money(Number(o.subtotal)+Number(o.shipping_fee))],
+   ['Hình thức nhận',o.delivery_method],['Kênh tiếp nhận',o.source],['Ghi chú khách',o.note||'Không có']
+  ];
+  for(const [k,v] of fields){const d=document.createElement('div');const b=document.createElement('b');b.textContent=k+': ';d.append(b,document.createTextNode(safeText(v)));details.append(d);}
+  card.append(details);
+  const actions=document.createElement('div');actions.className='actions';
+  const makeField=(caption,element)=>{const wrap=document.createElement('label');wrap.textContent=caption;wrap.append(element);return wrap;};
+  const status=document.createElement('select');status.innerHTML=optionList(statuses,o.status);
+  const payment=document.createElement('select');payment.innerHTML=optionList(payments,o.payment_status);
+  const shipping=document.createElement('input');shipping.type='number';shipping.min='0';shipping.step='1000';shipping.value=o.shipping_fee;
+  const note=document.createElement('textarea');note.value=o.internal_note||'';note.placeholder='Ghi chú nội bộ HTX';
+  const save=document.createElement('button');save.textContent='Lưu cập nhật';save.addEventListener('click',()=>saveOrder(o.id,{status:status.value,payment_status:payment.value,shipping_fee:Number(shipping.value),internal_note:note.value.trim()}));
+  actions.append(makeField('Trạng thái đơn',status),makeField('Thanh toán',payment),makeField('Phí vận chuyển (đ)',shipping),makeField('Ghi chú nội bộ',note));save.style.gridColumn='1/-1';actions.append(save);card.append(actions);root.append(card);
+ }
+}
+async function loadOrders(){
+ message('dashboard-message','Đang tải đơn hàng...');
+ const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
+ if(error){message('dashboard-message','Không tải được dữ liệu: '+error.message,true);return;}
+ allOrders=data||[];
+ $('count-all').textContent=allOrders.length;
+ $('count-pending').textContent=allOrders.filter(x=>x.status==='Chờ HTX xác nhận').length;
+ $('count-confirmed').textContent=allOrders.filter(x=>x.status==='Đã xác nhận').length;
+ $('count-done').textContent=allOrders.filter(x=>x.status==='Hoàn thành').length;
+ const status=$('filter-status').value;
+ const term=$('search').value.trim().toLocaleLowerCase('vi');
+ const visible=allOrders.filter(o=>(!status||o.status===status)&&(!term||[o.order_code,o.customer_name,o.phone].some(v=>String(v||'').toLocaleLowerCase('vi').includes(term))));
+ renderOrders(visible);
+ message('dashboard-message','Đã tải '+allOrders.length+' đơn mới nhất; đang hiển thị '+visible.length+' đơn phù hợp.');
+}
+async function saveOrder(id,changes){
+ const {error}=await supabase.from('orders').update(changes).eq('id',id);
+ if(error){message('dashboard-message','Không lưu được cập nhật: '+error.message,true);return;}
+ message('dashboard-message','Đã cập nhật đơn hàng.');await loadOrders();
+}
+function exportCsv(){
+ const cols=['order_code','created_at','customer_name','phone','address','quantity','unit_price','subtotal','shipping_fee','status','payment_status','delivery_method','source','note','internal_note'];
+ const csv='\uFEFF'+[cols,...allOrders.map(o=>cols.map(k=>o[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Don-hang-HTX-Kim-Ngan-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
+}
+function formValue(id){return $(id).value.trim();}
+function numericValue(id){const v=formValue(id);return v===''?null:Number(v);}
+function clearBatchForm(){
+ $('batch-form').reset();
+ $('batch-lot').readOnly=false;
+ $('batch-product').value='Tinh dầu Đại Bi Làng Ho 10 ml';
+ $('batch-origin').value='Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị';
+ $('batch-size').value='10';
+ $('batch-quality').value='Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng';
+ message('batch-message','Đang tạo hồ sơ lô mới.');
+}
+async function loadBatches(){
+ message('batch-message','Đang tải hồ sơ lô...');
+ const {data,error}=await supabase.from('traceability_batches').select('*').order('created_at',{ascending:false}).limit(500);
+ if(error){message('batch-message','Không tải được hồ sơ lô: '+error.message,true);return;}
+ const root=$('batches-list');root.replaceChildren();
+ if(!data||!data.length){root.textContent='Chưa có hồ sơ lô.';message('batch-message','Chưa có hồ sơ lô.');return;}
+ for(const b of data){
+  const card=document.createElement('article');card.className='order';
+  const title=document.createElement('div');title.className='order-head';
+  const code=document.createElement('div');code.className='code';code.textContent=b.lot_code;
+  const state=document.createElement('span');state.className='status';state.textContent=b.is_published?'ĐANG CÔNG KHAI':'BẢN NHÁP – CHƯA CÔNG KHAI';
+  title.append(code,state);card.append(title);
+  const info=document.createElement('p');info.textContent=(b.product_name||'')+' · '+(b.bottle_count??'—')+' chai · '+(b.final_quality_status||'Chưa cập nhật');card.append(info);
+  const load=document.createElement('button');load.type='button';load.className='secondary';load.textContent='Mở để chỉnh sửa';load.addEventListener('click',()=>fillBatchForm(b));
+  card.append(load);root.append(card);
+ }
+ message('batch-message','Đã tải '+data.length+' hồ sơ lô. Lô bản nháp chỉ hiển thị trong khu vực quản trị.');
+}
+function fillBatchForm(b){
+ $('batch-lot').value=b.lot_code||'';$('batch-lot').readOnly=true;
+ $('batch-product').value=b.product_name||'';
+ $('batch-origin').value=b.origin||'';
+ $('batch-raw').value=b.raw_material_kg??'';
+ $('batch-runs').value=b.distillation_runs??'';
+ $('batch-period').value=b.distillation_period||'';
+ $('batch-oil').value=b.essential_oil_output_ml??'';
+ $('batch-formula').value=b.formula_summary||'';
+ $('batch-pack-date').value=b.packaging_date||'';
+ $('batch-bottles').value=b.bottle_count??'';
+ $('batch-size').value=b.bottle_size_ml??'';
+ $('batch-good').value=b.filling_good_bottles??'';
+ $('batch-reject').value=b.filling_rejected_bottles??'';
+ $('batch-quality').value=b.final_quality_status||'';
+ $('batch-note').value=b.public_note||'';
+ $('batch-publish').checked=!!b.is_published;
+ message('batch-message','Đang chỉnh sửa '+b.lot_code+'. Hãy kiểm tra toàn bộ trường trước khi lưu.');
+ $('batch-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('batch-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const lot=formValue('batch-lot').toUpperCase();
+ if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)){message('batch-message','Mã lô không đúng định dạng KN-... .',true);return;}
+ const published=$('batch-publish').checked;
+ if(published&&!confirm('Xác nhận đã đối chiếu hồ sơ gốc, kiểm tra nội dung công khai và có thẩm quyền phê duyệt lô '+lot+'?'))return;
+ const payload={
+  lot_code:lot,
+  product_name:formValue('batch-product')||'Tinh dầu Đại Bi Làng Ho 10 ml',
+  origin:formValue('batch-origin'),
+  raw_material_kg:numericValue('batch-raw'),
+  distillation_runs:numericValue('batch-runs'),
+  distillation_period:formValue('batch-period'),
+  essential_oil_output_ml:numericValue('batch-oil'),
+  formula_summary:formValue('batch-formula'),
+  packaging_date:formValue('batch-pack-date')||null,
+  bottle_count:numericValue('batch-bottles'),
+  bottle_size_ml:numericValue('batch-size'),
+  filling_good_bottles:numericValue('batch-good'),
+  filling_rejected_bottles:numericValue('batch-reject'),
+  final_quality_status:formValue('batch-quality')||'Chưa công bố kết luận chất lượng cuối cùng',
+  public_note:formValue('batch-note'),
+  is_published:published
+ };
+ message('batch-message','Đang lưu hồ sơ '+lot+'...');
+ const {error}=await supabase.from('traceability_batches').upsert(payload,{onConflict:'lot_code'});
+ if(error){message('batch-message','Không lưu được hồ sơ: '+error.message,true);return;}
+ message('batch-message','Đã lưu '+lot+(published?' và công khai':' ở trạng thái bản nháp chưa công khai')+'.');
+ await loadBatches();
+});
+$('batch-reset').addEventListener('click',clearBatchForm);
+async function checkSession(){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){showDashboard(false);return;}
+ const {data:{user}}=await supabase.auth.getUser();
+ if(user?.app_metadata?.role!=='htx_admin'){await supabase.auth.signOut();showDashboard(false);message('login-message','Tài khoản chưa được cấp quyền quản trị đơn hàng. Đề nghị quản trị viên HTX cấp app_metadata role = htx_admin.',true);return;}
+ showDashboard(true);await Promise.all([loadOrders(),loadBatches()]);
+}
+$('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();message('login-message','Đang xác thực...');
+ const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){message('login-message','Đăng nhập chưa thành công. Vui lòng kiểm tra email và mật khẩu.',true);return;}
+ await checkSession();
+});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();showDashboard(false);});
+$('refresh').addEventListener('click',loadOrders);
+$('filter-status').addEventListener('change',loadOrders);
+let searchTimer; $('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadOrders,350);});
+$('export').addEventListener('click',exportCsv);
+supabase.auth.onAuthStateChange((_event)=>{setTimeout(checkSession,0);});
+checkSession();
+</script></body></html>
