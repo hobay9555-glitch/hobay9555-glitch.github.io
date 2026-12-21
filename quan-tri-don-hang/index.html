@@ -30,6 +30,8 @@ button.secondary{background:#e8eee7;color:#23442e}button:disabled{opacity:.55;cu
 <section id="login-panel" class="panel">
 <h1>Đăng nhập quản trị</h1>
 <p>Chỉ tài khoản đã được HTX cấp quyền mới được xem và xử lý đơn hàng. Không đăng ký tài khoản công khai tại trang này.</p>
+<div class="message">Lần đầu thiết lập: người quản trị HTX mở <a href="https://supabase.com/dashboard/project/hbyunrlgfmmeeksixdjn/auth/users" target="_blank" rel="noopener">danh sách người dùng Supabase</a>, tạo tài khoản email/mật khẩu cho người phụ trách. Sau đó mở thông tin người dùng, đặt <b>App Metadata</b> thành <code>{"role":"htx_admin"}</code> và lưu. Không đặt quyền này trong User Metadata. Sau đó quay lại đây để đăng nhập.</div>
+
 <form id="login-form" class="row">
 <label>Email quản trị<input id="email" type="email" autocomplete="username" required></label>
 <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
