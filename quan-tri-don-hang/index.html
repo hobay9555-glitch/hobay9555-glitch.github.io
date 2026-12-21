@@ -20,7 +20,7 @@ button.secondary{background:#e8eee7;color:#23442e}button:disabled{opacity:.55;cu
 .order{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:#fff}.order-head{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}.code{font-weight:800;color:var(--g);font-size:17px}
 .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:12px 0}.details div{overflow-wrap:anywhere}.details b{color:#526255}
 .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.actions .note{grid-column:1/-1}
-.muted{color:var(--muted);font-size:13px}.message{padding:12px;border-radius:8px;background:#fff6df;color:#634f21;margin:10px 0}.message.error{background:#fff0ee;color:#8c3025}
+.history-panel{margin-top:12px;padding:12px 14px;background:#f7faf6;border:1px solid var(--line);border-radius:9px}.history-item{padding:10px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}.history-title{font-weight:700;color:var(--g)}.history-meta{font-size:12px;color:var(--muted)}.history-change{font-size:14px;margin-top:3px}.muted{color:var(--muted);font-size:13px}.message{padding:12px;border-radius:8px;background:#fff6df;color:#634f21;margin:10px 0}.message.error{background:#fff0ee;color:#8c3025}
 @media(max-width:700px){.row,.toolbar,.actions,.summary{grid-template-columns:1fr 1fr}.toolbar label:first-child,.actions .note{grid-column:1/-1}.details{grid-template-columns:1fr}}
 @media(max-width:440px){.row,.toolbar,.actions,.summary{grid-template-columns:1fr}}
 </style>
@@ -95,7 +95,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const statuses=['Chờ HTX xác nhận','Đã xác nhận','Đang chuẩn bị hàng','Đang giao hàng','Hoàn thành','Đã hủy'];
 const payments=['Chưa thanh toán','Đã thanh toán','Hoàn tiền'];
-let allOrders=[];
+let allOrders=[];let refreshTimer=null;
 function message(id,text,error=false){$(id).textContent=text;$(id).className=error?'message error':'message';$(id).classList.toggle('hidden',!text);}
 function showDashboard(show){$('login-panel').classList.toggle('hidden',show);$('dashboard').classList.toggle('hidden',!show);}
 function money(value){return new Intl.NumberFormat('vi-VN').format(Number(value)||0)+' đ';}
@@ -126,7 +126,51 @@ function renderOrders(rows){
   const shipping=document.createElement('input');shipping.type='number';shipping.min='0';shipping.step='1000';shipping.value=o.shipping_fee;
   const note=document.createElement('textarea');note.value=o.internal_note||'';note.placeholder='Ghi chú nội bộ HTX';
   const save=document.createElement('button');save.textContent='Lưu cập nhật';save.addEventListener('click',()=>saveOrder(o.id,{status:status.value,payment_status:payment.value,shipping_fee:Number(shipping.value),internal_note:note.value.trim()}));
-  actions.append(makeField('Trạng thái đơn',status),makeField('Thanh toán',payment),makeField('Phí vận chuyển (đ)',shipping),makeField('Ghi chú nội bộ',note));save.style.gridColumn='1/-1';actions.append(save);card.append(actions);root.append(card);
+  actions.append(makeField('Trạng thái đơn',status),makeField('Thanh toán',payment),makeField('Phí vận chuyển (đ)',shipping),makeField('Ghi chú nội bộ',note));save.style.gridColumn='1/-1';actions.append(save);card.append(actions);
+  const historyButton=document.createElement('button');historyButton.type='button';historyButton.className='secondary';historyButton.textContent='Xem lịch sử xử lý';historyButton.style.marginTop='10px';
+  const historyPanel=document.createElement('div');historyPanel.className='history-panel hidden';historyPanel.setAttribute('aria-live','polite');
+  historyButton.addEventListener('click',async()=>{
+   const opening=historyPanel.classList.contains('hidden');
+   historyPanel.classList.toggle('hidden');
+   historyButton.textContent=opening?'Ẩn lịch sử xử lý':'Xem lịch sử xử lý';
+   if(opening)await loadOrderEvents(o.id,historyPanel);
+  });
+  card.append(historyButton,historyPanel);root.append(card);
+ }
+}
+async function loadOrderEvents(orderId,root){
+ root.replaceChildren();
+ const loading=document.createElement('p');loading.textContent='Đang tải lịch sử xử lý...';root.append(loading);
+ const {data,error}=await supabase.from('order_events')
+  .select('event_type,actor_email,actor_label,old_value,new_value,details,created_at')
+  .eq('order_id',orderId).order('created_at',{ascending:true});
+ root.replaceChildren();
+ if(error){const p=document.createElement('p');p.textContent='Không tải được lịch sử: '+error.message;root.append(p);return;}
+ if(!data||!data.length){const p=document.createElement('p');p.textContent='Chưa có lịch sử xử lý cho đơn này.';root.append(p);return;}
+ const labels={
+  order_received:'HTX đã tiếp nhận yêu cầu đặt hàng',
+  status_changed:'Thay đổi trạng thái đơn hàng',
+  payment_changed:'Cập nhật tình trạng thanh toán',
+  shipping_fee_changed:'Cập nhật phí vận chuyển',
+  internal_note_changed:'Cập nhật ghi chú nội bộ'
+ };
+ for(const ev of data){
+  const item=document.createElement('div');item.className='history-item';
+  const title=document.createElement('div');title.className='history-title';title.textContent=labels[ev.event_type]||ev.event_type;
+  const meta=document.createElement('div');meta.className='history-meta';
+  meta.textContent=new Date(ev.created_at).toLocaleString('vi-VN')+' · '+(ev.actor_email||ev.actor_label||'Hệ thống');
+  const change=document.createElement('div');change.className='history-change';
+  if(ev.old_value!==null&&ev.old_value!==undefined){
+   change.textContent='Trước: '+ev.old_value+' → Sau: '+(ev.new_value??'');
+  }else if(ev.event_type==='order_received'&&ev.details){
+   const d=ev.details;
+   change.textContent='Số lượng: '+(d.quantity??'—')+' lọ · Tạm tính: '+money(d.subtotal)+' · Kênh: '+(d.source??'—');
+  }else if(ev.details?.message){
+   change.textContent=ev.details.message;
+  }else{
+   change.textContent='Đã ghi nhận sự kiện.';
+  }
+  item.append(title,meta,change);root.append(item);
  }
 }
 async function loadOrders(){
@@ -237,12 +281,18 @@ $('batch-form').addEventListener('submit',async e=>{
  await loadBatches();
 });
 $('batch-reset').addEventListener('click',clearBatchForm);
+function startOrderAutoRefresh(){
+ if(refreshTimer)clearInterval(refreshTimer);
+ refreshTimer=setInterval(()=>{
+  if(!document.hidden&&!$('dashboard').classList.contains('hidden'))loadOrders();
+ },60000);
+}
 async function checkSession(){
  const {data:{session}}=await supabase.auth.getSession();
- if(!session){showDashboard(false);return;}
+ if(!session){if(refreshTimer)clearInterval(refreshTimer);showDashboard(false);return;}
  const {data:{user}}=await supabase.auth.getUser();
- if(user?.app_metadata?.role!=='htx_admin'){await supabase.auth.signOut();showDashboard(false);message('login-message','Tài khoản chưa được cấp quyền quản trị đơn hàng. Đề nghị quản trị viên HTX cấp app_metadata role = htx_admin.',true);return;}
- showDashboard(true);await Promise.all([loadOrders(),loadBatches()]);
+ if(user?.app_metadata?.role!=='htx_admin'){if(refreshTimer)clearInterval(refreshTimer);await supabase.auth.signOut();showDashboard(false);message('login-message','Tài khoản chưa được cấp quyền quản trị đơn hàng. Đề nghị quản trị viên HTX cấp app_metadata role = htx_admin.',true);return;}
+ showDashboard(true);startOrderAutoRefresh();await Promise.all([loadOrders(),loadBatches()]);
 }
 $('login-form').addEventListener('submit',async e=>{
  e.preventDefault();message('login-message','Đang xác thực...');
