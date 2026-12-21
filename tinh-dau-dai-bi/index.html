@@ -179,6 +179,7 @@ table{font-size:16px}
 (function(){
  const price=130000;
  const endpoint='https://hbyunrlgfmmeeksixdjn.supabase.co/functions/v1/submit-order';
+ const publishableKey='sb_publishable_vbyP3ZqOniF1EsmUkFdJLA_TTn2tUlm';
  const qty=document.getElementById('buyer-qty');
  const total=document.getElementById('order-total');
  const form=document.getElementById('order-form');
@@ -216,7 +217,7 @@ table{font-size:16px}
   if(savedOrder)return savedOrder;
   sending=true;buttons.forEach(b=>b.disabled=true);
   try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(currentPayload(source))});
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':publishableKey},body:JSON.stringify(currentPayload(source))});
    const result=await response.json().catch(()=>({}));
    if(!response.ok||!result.success||!result.order)throw new Error(result.error||'HTX chưa tiếp nhận được đơn. Vui lòng thử lại.');
    savedOrder={
