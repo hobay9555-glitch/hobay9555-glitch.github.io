@@ -50,6 +50,8 @@ table{font-size:16px}
 .order-btn{border:0;border-radius:7px;padding:13px 18px;font:700 17px "Times New Roman",Times,serif;text-decoration:none;cursor:pointer;display:inline-block}
 .order-zalo{background:#0877e8;color:white}.order-copy{background:#e9e3d4;color:#24382b}
 .order-note{font-size:14px;color:#657065}
+.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.policy-label{display:flex!important;gap:9px;align-items:flex-start;grid-column:1/-1!important;font-weight:400!important;color:#344b38!important}.policy-label input{width:auto!important;margin-top:5px!important;flex:0 0 auto}
 @media(max-width:620px){.order-form{grid-template-columns:1fr}.order-form .wide{grid-column:auto}.order-actions>*{width:100%;text-align:center}}
 
 </style>
@@ -63,18 +65,20 @@ table{font-size:16px}
 <section class="card order-card" id="dat-hang">
 <h2>Đặt mua Tinh dầu Đại Bi Làng Ho</h2>
 <p>Giá niêm yết: <b style="color:#173f2b;font-size:22px">130.000 đồng / lọ 10 ml</b></p>
-<p>Điền thông tin bên dưới để tạo nội dung đơn đặt hàng. HTX sẽ tiếp nhận qua Zalo và liên hệ xác nhận số lượng, phí vận chuyển, hình thức thanh toán trước khi chốt đơn.</p>
+<p>Điền thông tin và gửi đơn trực tiếp trên website. Đơn hàng sẽ được lưu vào hệ thống quản lý tập trung của HTX; HTX sẽ liên hệ xác nhận tồn kho, phí vận chuyển và hình thức thanh toán trước khi chốt đơn.</p>
 <form class="order-form" id="order-form">
+<div class="hp-field" aria-hidden="true"><label>Không điền trường này<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <label>Họ và tên người nhận *<input id="buyer-name" name="name" autocomplete="name" required maxlength="100" placeholder="Nhập họ tên"></label>
 <label>Số điện thoại liên hệ *<input id="buyer-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+(). -]{9,20}" maxlength="20" placeholder="Số điện thoại nhận hàng"></label>
 <label class="wide">Địa chỉ nhận hàng *<input id="buyer-address" name="address" autocomplete="street-address" required maxlength="220" placeholder="Thôn/bản, xã, huyện, tỉnh"></label>
 <label>Số lượng (lọ 10 ml) *<div class="qty-row"><input id="buyer-qty" name="quantity" type="number" min="1" max="500" step="1" value="1" required></div></label>
 <label>Hình thức nhận hàng<select id="delivery-method"><option value="Giao hàng đến địa chỉ">Giao hàng đến địa chỉ</option><option value="Nhận trực tiếp tại HTX (cần hẹn trước)">Nhận trực tiếp tại HTX (cần hẹn trước)</option></select></label>
 <label class="wide">Ghi chú đơn hàng<textarea id="buyer-note" maxlength="500" placeholder="Thời gian nhận hàng hoặc yêu cầu khác (nếu có)"></textarea></label>
+<label class="policy-label"><input id="privacy-consent" type="checkbox" required> Tôi đồng ý để HTX Nông nghiệp và Dược liệu Sạch Kim Ngân thu thập và sử dụng thông tin liên hệ, địa chỉ và nội dung đơn hàng nhằm tiếp nhận, xác nhận, giao hàng và hỗ trợ sau bán. <a href="/chinh-sach-bao-ve-du-lieu/" target="_blank" rel="noopener">Xem chính sách dữ liệu cá nhân</a>. *</label>
 <div class="order-total wide">Tạm tính tiền sản phẩm: <strong id="order-total">130.000 đồng</strong><br><span class="order-note">Chưa bao gồm phí vận chuyển. HTX xác nhận tổng thanh toán trước khi giao hàng.</span></div>
 <div class="order-actions wide"><button class="order-btn order-zalo" type="submit">Tạo đơn & mở Zalo HTX</button><button class="order-btn" id="messenger-order" type="button" style="background:#0866ff;color:#fff">Tạo đơn & mở Messenger</button><button class="order-btn order-copy" id="copy-order" type="button">Sao chép nội dung đơn</button><button class="order-btn order-copy" id="download-order" type="button">Tải phiếu đơn hàng CSV</button></div>
 </form>
-<p class="order-note">Thông tin đặt hàng chỉ được gửi khi người mua chủ động bấm nút Zalo hoặc tự gửi nội dung đã sao chép. Trang web hiện không tự thu thập/lưu thông tin cá nhân và chưa tự động xác nhận đơn, thanh toán hay vận chuyển.</p>
+<p class="order-note">Khi bấm gửi đơn, dữ liệu được truyền đến hệ thống tiếp nhận đơn hàng của HTX. Việc gửi yêu cầu chưa đồng nghĩa với xác nhận đơn, thanh toán hoặc xác nhận vận chuyển; HTX sẽ liên hệ lại.</p>
 <div class="good"><b>Đặt hàng qua Facebook Messenger:</b><p>Khách hàng có thể nhắn tin trực tiếp cho Fanpage HTX Nông nghiệp và Dược liệu Sạch Kim Ngân để gửi yêu cầu đặt hàng.</p><a class="order-btn" style="background:#0866ff;color:#fff" href="https://m.me/61584878549355" target="_blank" rel="noopener">Nhắn tin đặt hàng qua Messenger</a><p class="order-note">Fanpage: <a href="https://www.facebook.com/profile.php?id=61584878549355" target="_blank" rel="noopener">HTX Kim Ngân – Facebook</a>. Nếu liên kết Messenger không mở được trên thiết bị của khách, hãy truy cập Fanpage và chọn Nhắn tin.</p></div>
 </section>
 
@@ -173,35 +177,94 @@ table{font-size:16px}
 </script>
 <script>
 (function(){
- const price=130000, qty=document.getElementById('buyer-qty'), total=document.getElementById('order-total');
- const fmt=n=>new Intl.NumberFormat('vi-VN').format(n)+' đồng';
- const makeCode=()=> 'KN-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
- let currentOrderCode='';
+ const price=130000;
+ const endpoint='https://hbyunrlgfmmeeksixdjn.supabase.co/functions/v1/submit-order';
+ const qty=document.getElementById('buyer-qty');
+ const total=document.getElementById('order-total');
+ const form=document.getElementById('order-form');
+ const fmt=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' đồng';
  const val=id=>document.getElementById(id).value.trim();
- function orderData(){
+ let savedOrder=null;
+ let sending=false;
+ const buttons=[...form.querySelectorAll('button')];
+
+ function updateTotal(){
   const q=Math.max(1,Math.min(500,parseInt(qty.value||'1',10)));
-  if(!currentOrderCode) currentOrderCode=makeCode();
-  return {code:currentOrderCode,date:new Date().toLocaleString('vi-VN'),product:'Tinh dầu Đại Bi Làng Ho 10 ml',price,quantity:q,subtotal:q*price,name:val('buyer-name'),phone:val('buyer-phone'),address:val('buyer-address'),delivery:document.getElementById('delivery-method').value,note:val('buyer-note')||'Không có',status:'Chờ HTX xác nhận'};
+  total.textContent=fmt(q*price);
  }
- function orderText(){
-  const o=orderData();
-  return 'YÊU CẦU ĐẶT HÀNG – ĐẠI BI LÀNG HO\nMã yêu cầu: '+o.code+'\nNgày tạo: '+o.date+'\nSản phẩm: '+o.product+'\nĐơn giá: '+fmt(o.price)+'\nSố lượng: '+o.quantity+' lọ\nTạm tính: '+fmt(o.subtotal)+' (chưa gồm phí vận chuyển)\nNgười nhận: '+o.name+'\nĐiện thoại: '+o.phone+'\nĐịa chỉ: '+o.address+'\nHình thức nhận: '+o.delivery+'\nGhi chú: '+o.note+'\nTrạng thái: Chờ HTX xác nhận. Đề nghị HTX xác nhận tồn kho, phí vận chuyển và tổng thanh toán.';
+ function orderText(o){
+  const date=o.created_at?new Date(o.created_at).toLocaleString('vi-VN'):'Vừa tạo';
+  return 'YÊU CẦU ĐẶT HÀNG – ĐẠI BI LÀNG HO\n'+
+   'Mã đơn: '+o.order_code+'\nNgày tiếp nhận: '+date+'\n'+
+   'Sản phẩm: Tinh dầu Đại Bi Làng Ho 10 ml\nĐơn giá: '+fmt(price)+'\n'+
+   'Số lượng: '+o.quantity+' lọ\nTạm tính: '+fmt(o.subtotal)+' (chưa gồm phí vận chuyển)\n'+
+   'Người nhận: '+o.customer_name+'\nĐiện thoại: '+o.phone+'\nĐịa chỉ: '+o.address+'\n'+
+   'Hình thức nhận: '+o.delivery_method+'\nGhi chú: '+(o.note||'Không có')+'\n'+
+   'Trạng thái: '+o.status+'. Đề nghị HTX liên hệ xác nhận phí vận chuyển và tổng thanh toán.';
  }
- function valid(){const f=document.getElementById('order-form');if(!f.reportValidity())return false;currentOrderCode=currentOrderCode||makeCode();return true;}
- function update(){const q=Math.max(1,Math.min(500,parseInt(qty.value||'1',10)));total.textContent=fmt(q*price);currentOrderCode='';}
- function downloadFile(){
-  const o=orderData();
-  const rows=[['Mã yêu cầu','Ngày tạo','Sản phẩm','Đơn giá','Số lượng','Tạm tính','Họ tên','Điện thoại','Địa chỉ','Hình thức nhận','Ghi chú','Trạng thái'],
-   [o.code,o.date,o.product,o.price,o.quantity,o.subtotal,o.name,o.phone,o.address,o.delivery,o.note,o.status]];
-  const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=o.code+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);
+ function currentPayload(source){
+  return {
+   customer_name:val('buyer-name'),phone:val('buyer-phone'),address:val('buyer-address'),
+   quantity:Number(qty.value),delivery_method:document.getElementById('delivery-method').value,
+   note:val('buyer-note'),source,privacy_consent:document.getElementById('privacy-consent').checked,
+   website:val('website')
+  };
  }
- qty.addEventListener('input',update);update();
- document.getElementById('copy-order').addEventListener('click',async()=>{if(!valid())return;try{await navigator.clipboard.writeText(orderText());alert('Đã sao chép nội dung đơn '+currentOrderCode+'. Dán vào Zalo hoặc Messenger để gửi HTX.');}catch(e){window.prompt('Sao chép nội dung đơn hàng:',orderText());}});
- document.getElementById('download-order').addEventListener('click',()=>{if(!valid())return;downloadFile();});
- document.getElementById('messenger-order').addEventListener('click',async()=>{if(!valid())return;try{await navigator.clipboard.writeText(orderText());}catch(e){}window.open('https://m.me/61584878549355','_blank','noopener');alert('Đã tạo yêu cầu '+currentOrderCode+'. Dán nội dung vào Messenger và bấm Gửi. Đơn chờ HTX xác nhận.');});
- document.getElementById('order-form').addEventListener('submit',async e=>{e.preventDefault();if(!valid())return;try{await navigator.clipboard.writeText(orderText());}catch(e){}window.open('https://zalo.me/0859284568','_blank','noopener');alert('Đã tạo yêu cầu '+currentOrderCode+'. Dán nội dung vào Zalo và bấm Gửi. Đơn chờ HTX xác nhận.');});
+ async function persistOrder(source){
+  if(!form.reportValidity())return null;
+  if(sending)return null;
+  if(savedOrder)return savedOrder;
+  sending=true;buttons.forEach(b=>b.disabled=true);
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(currentPayload(source))});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.success||!result.order)throw new Error(result.error||'HTX chưa tiếp nhận được đơn. Vui lòng thử lại.');
+   savedOrder={
+    ...result.order,customer_name:val('buyer-name'),phone:val('buyer-phone'),address:val('buyer-address'),
+    delivery_method:document.getElementById('delivery-method').value,note:val('buyer-note')
+   };
+   return savedOrder;
+  }catch(error){
+   alert(error.message||'Không kết nối được hệ thống. Vui lòng thử lại hoặc liên hệ Zalo HTX.');
+   return null;
+  }finally{
+   sending=false;buttons.forEach(b=>b.disabled=false);
+  }
+ }
+ async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}
+  catch(e){window.prompt('Sao chép nội dung đơn hàng:',text);return false;}
+ }
+ function downloadCsv(o){
+  const rows=[
+   ['Mã đơn','Ngày tiếp nhận','Sản phẩm','Đơn giá','Số lượng','Tạm tính','Họ tên','Điện thoại','Địa chỉ','Hình thức nhận','Ghi chú','Trạng thái'],
+   [o.order_code,o.created_at,'Tinh dầu Đại Bi Làng Ho 10 ml',price,o.quantity,o.subtotal,o.customer_name,o.phone,o.address,o.delivery_method,o.note||'',o.status]
+  ];
+  const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=o.order_code+'.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ async function sendVia(channel){
+  const o=await persistOrder(channel);if(!o)return;
+  await copyText(orderText(o));
+  alert('HTX đã tiếp nhận và lưu đơn hàng với mã '+o.order_code+'. Nội dung đơn đã được sao chép; vui lòng dán vào cửa sổ nhắn tin nếu cần gửi thêm thông tin. Trạng thái hiện tại: '+o.status+'.');
+  window.location.href=channel==='messenger'?'https://m.me/61584878549355':'https://zalo.me/0859284568';
+ }
+ qty.addEventListener('input',()=>{updateTotal();savedOrder=null;});
+ ['buyer-name','buyer-phone','buyer-address','delivery-method','buyer-note','privacy-consent'].forEach(id=>{
+  const el=document.getElementById(id);el.addEventListener('input',()=>savedOrder=null);el.addEventListener('change',()=>savedOrder=null);
+ });
+ updateTotal();
+ form.addEventListener('submit',async e=>{e.preventDefault();await sendVia('zalo');});
+ document.getElementById('messenger-order').addEventListener('click',()=>sendVia('messenger'));
+ document.getElementById('copy-order').addEventListener('click',async()=>{
+  const o=await persistOrder('website');if(!o)return;
+  await copyText(orderText(o));alert('Đơn đã được lưu trên hệ thống HTX. Đã sao chép mã đơn '+o.order_code+'.');
+ });
+ document.getElementById('download-order').addEventListener('click',async()=>{
+  const o=await persistOrder('website');if(!o)return;downloadCsv(o);
+ });
 })();
 </script>
 </body></html>
