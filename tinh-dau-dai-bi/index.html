@@ -72,7 +72,7 @@ table{font-size:16px}
 <label>Hình thức nhận hàng<select id="delivery-method"><option value="Giao hàng đến địa chỉ">Giao hàng đến địa chỉ</option><option value="Nhận trực tiếp tại HTX (cần hẹn trước)">Nhận trực tiếp tại HTX (cần hẹn trước)</option></select></label>
 <label class="wide">Ghi chú đơn hàng<textarea id="buyer-note" maxlength="500" placeholder="Thời gian nhận hàng hoặc yêu cầu khác (nếu có)"></textarea></label>
 <div class="order-total wide">Tạm tính tiền sản phẩm: <strong id="order-total">130.000 đồng</strong><br><span class="order-note">Chưa bao gồm phí vận chuyển. HTX xác nhận tổng thanh toán trước khi giao hàng.</span></div>
-<div class="order-actions wide"><button class="order-btn order-zalo" type="submit">Tạo nội dung đơn & mở Zalo HTX</button><button class="order-btn order-copy" id="copy-order" type="button">Sao chép nội dung đơn</button></div>
+<div class="order-actions wide"><button class="order-btn order-zalo" type="submit">Tạo đơn & mở Zalo HTX</button><button class="order-btn" id="messenger-order" type="button" style="background:#0866ff;color:#fff">Tạo đơn & mở Messenger</button><button class="order-btn order-copy" id="copy-order" type="button">Sao chép nội dung đơn</button></div>
 </form>
 <p class="order-note">Thông tin đặt hàng chỉ được gửi khi người mua chủ động bấm nút Zalo hoặc tự gửi nội dung đã sao chép. Trang web hiện không tự thu thập/lưu thông tin cá nhân và chưa tự động xác nhận đơn, thanh toán hay vận chuyển.</p>
 <div class="good"><b>Đặt hàng qua Facebook Messenger:</b><p>Khách hàng có thể nhắn tin trực tiếp cho Fanpage HTX Nông nghiệp và Dược liệu Sạch Kim Ngân để gửi yêu cầu đặt hàng.</p><a class="order-btn" style="background:#0866ff;color:#fff" href="https://m.me/61584878549355" target="_blank" rel="noopener">Nhắn tin đặt hàng qua Messenger</a><p class="order-note">Fanpage: <a href="https://www.facebook.com/profile.php?id=61584878549355" target="_blank" rel="noopener">HTX Kim Ngân – Facebook</a>. Nếu liên kết Messenger không mở được trên thiết bị của khách, hãy truy cập Fanpage và chọn Nhắn tin.</p></div>
@@ -175,10 +175,11 @@ table{font-size:16px}
 (function(){
  const price=130000, qty=document.getElementById('buyer-qty'), total=document.getElementById('order-total');
  const fmt=n=>new Intl.NumberFormat('vi-VN').format(n)+' đồng';
+ function orderCode(){return 'KN'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
  function orderText(){
   const q=Math.max(1,Math.min(500,parseInt(qty.value||'1',10)));
   const val=id=>document.getElementById(id).value.trim();
-  return 'ĐƠN ĐẶT HÀNG – TINH DẦU ĐẠI BI LÀNG HO\\n'+
+  return 'ĐƠN ĐẶT HÀNG – TINH DẦU ĐẠI BI LÀNG HO\\nMã yêu cầu: '+orderCode()+'\\n'+
    'Sản phẩm: Tinh dầu Đại Bi 10 ml\\nGiá niêm yết: 130.000 đồng/lọ\\n'+
    'Số lượng: '+q+' lọ\\nTạm tính: '+fmt(q*price)+' (chưa gồm phí vận chuyển)\\n'+
    'Người nhận: '+val('buyer-name')+'\\nĐiện thoại: '+val('buyer-phone')+'\\n'+
@@ -193,7 +194,7 @@ table{font-size:16px}
   try{await navigator.clipboard.writeText(orderText());alert('Đã sao chép nội dung đơn hàng. Mở Zalo HTX và dán nội dung để gửi.');}
   catch(e){window.prompt('Sao chép nội dung đơn hàng:',orderText());}
  });
- document.getElementById('order-form').addEventListener('submit',e=>{
+ document.getElementById('messenger-order').addEventListener('click',async()=>{\n  const form=document.getElementById('order-form');if(!form.reportValidity())return;\n  const text=orderText();\n  try{await navigator.clipboard.writeText(text);}catch(e){window.prompt('Sao chép đơn hàng rồi dán vào Messenger:',text);}\n  window.open('https://m.me/61584878549355','_blank','noopener');\n  alert('Đã chuẩn bị nội dung đơn. Hãy dán vào cuộc trò chuyện Messenger và bấm Gửi. Đơn chỉ được xác nhận khi HTX phản hồi.');\n });\n document.getElementById('order-form').addEventListener('submit',e=>{
   e.preventDefault();if(!e.currentTarget.reportValidity())return;
   const text=orderText();
   try{navigator.clipboard.writeText(text);}catch(e){}
