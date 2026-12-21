@@ -57,6 +57,33 @@ button.secondary{background:#e8eee7;color:#23442e}button:disabled{opacity:.55;cu
 </div>
 <div id="orders-list" aria-live="polite"></div>
 </div>
+<div class="panel">
+<h2>Quản lý hồ sơ truy xuất theo lô</h2>
+<p class="muted">Tạo và cập nhật hồ sơ lô. Chỉ tích chọn “Công khai” sau khi đã đối chiếu chứng từ gốc và được người có trách nhiệm phê duyệt. Lô ở trạng thái bản nháp không hiển thị cho khách hàng.</p>
+<div id="batch-message" aria-live="polite"></div>
+<form id="batch-form" class="row">
+<label>Mã lô thành phẩm *<input id="batch-lot" required maxlength="60" placeholder="KN-DB-TP-202612-001"></label>
+<label>Tên sản phẩm<input id="batch-product" value="Tinh dầu Đại Bi Làng Ho 10 ml" maxlength="150"></label>
+<label class="wide">Nguồn nguyên liệu / vùng trồng<input id="batch-origin" value="Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị" maxlength="220"></label>
+<label>Khối lượng nguyên liệu (kg)<input id="batch-raw" type="number" min="0" step="0.01"></label>
+<label>Số mẻ chưng cất<input id="batch-runs" type="number" min="0" step="1"></label>
+<label>Thời gian chưng cất<input id="batch-period" maxlength="180" placeholder="Ví dụ: 01/12–19/12/2026"></label>
+<label>Lượng tinh dầu thu hồi (ml)<input id="batch-oil" type="number" min="0" step="0.01"></label>
+<label class="wide">Công thức / thành phần công khai<input id="batch-formula" maxlength="500" placeholder="Chỉ ghi theo công thức đã duyệt"></label>
+<label>Ngày đóng gói<input id="batch-pack-date" type="date"></label>
+<label>Số chai<input id="batch-bottles" type="number" min="0" step="1"></label>
+<label>Quy cách (ml/chai)<input id="batch-size" type="number" min="0.01" step="0.01" value="10"></label>
+<label>Số chai ghi nhận đạt tại chiết rót<input id="batch-good" type="number" min="0" step="1"></label>
+<label>Số chai ghi nhận không đạt tại chiết rót<input id="batch-reject" type="number" min="0" step="1"></label>
+<label class="wide">Trạng thái chất lượng thành phẩm<input id="batch-quality" maxlength="250" value="Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng"></label>
+<label class="wide">Ghi chú công khai (không ghi thông tin cá nhân/chữ ký)<textarea id="batch-note" maxlength="1000" placeholder="Thông tin cần lưu ý cho người tra cứu"></textarea></label>
+<label class="policy-label"><input id="batch-publish" type="checkbox"> Công khai lô này trên trang tra cứu sau khi đã kiểm tra và phê duyệt.</label>
+<div class="wide" style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="submit">Lưu hồ sơ lô</button><button id="batch-reset" type="button" class="secondary">Tạo hồ sơ mới / làm trống</button>
+</div>
+</form>
+<div id="batches-list" style="margin-top:20px" aria-live="polite"></div>
+</div>
 </section>
 <p class="muted"><a href="/tinh-dau-dai-bi/">← Trở về trang sản phẩm</a> · Giữ bí mật tài khoản quản trị và không chia sẻ thiết bị đã đăng nhập.</p>
 </main>
@@ -127,12 +154,92 @@ function exportCsv(){
  const csv='\uFEFF'+[cols,...allOrders.map(o=>cols.map(k=>o[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Don-hang-HTX-Kim-Ngan-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
 }
+function formValue(id){return $(id).value.trim();}
+function numericValue(id){const v=formValue(id);return v===''?null:Number(v);}
+function clearBatchForm(){
+ $('batch-form').reset();
+ $('batch-lot').readOnly=false;
+ $('batch-product').value='Tinh dầu Đại Bi Làng Ho 10 ml';
+ $('batch-origin').value='Bản Làng Ho, xã Kim Ngân, tỉnh Quảng Trị';
+ $('batch-size').value='10';
+ $('batch-quality').value='Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng';
+ message('batch-message','Đang tạo hồ sơ lô mới.');
+}
+async function loadBatches(){
+ message('batch-message','Đang tải hồ sơ lô...');
+ const {data,error}=await supabase.from('traceability_batches').select('*').order('created_at',{ascending:false}).limit(500);
+ if(error){message('batch-message','Không tải được hồ sơ lô: '+error.message,true);return;}
+ const root=$('batches-list');root.replaceChildren();
+ if(!data||!data.length){root.textContent='Chưa có hồ sơ lô.';message('batch-message','Chưa có hồ sơ lô.');return;}
+ for(const b of data){
+  const card=document.createElement('article');card.className='order';
+  const title=document.createElement('div');title.className='order-head';
+  const code=document.createElement('div');code.className='code';code.textContent=b.lot_code;
+  const state=document.createElement('span');state.className='status';state.textContent=b.is_published?'ĐANG CÔNG KHAI':'BẢN NHÁP – CHƯA CÔNG KHAI';
+  title.append(code,state);card.append(title);
+  const info=document.createElement('p');info.textContent=(b.product_name||'')+' · '+(b.bottle_count??'—')+' chai · '+(b.final_quality_status||'Chưa cập nhật');card.append(info);
+  const load=document.createElement('button');load.type='button';load.className='secondary';load.textContent='Mở để chỉnh sửa';load.addEventListener('click',()=>fillBatchForm(b));
+  card.append(load);root.append(card);
+ }
+ message('batch-message','Đã tải '+data.length+' hồ sơ lô. Lô bản nháp chỉ hiển thị trong khu vực quản trị.');
+}
+function fillBatchForm(b){
+ $('batch-lot').value=b.lot_code||'';$('batch-lot').readOnly=true;
+ $('batch-product').value=b.product_name||'';
+ $('batch-origin').value=b.origin||'';
+ $('batch-raw').value=b.raw_material_kg??'';
+ $('batch-runs').value=b.distillation_runs??'';
+ $('batch-period').value=b.distillation_period||'';
+ $('batch-oil').value=b.essential_oil_output_ml??'';
+ $('batch-formula').value=b.formula_summary||'';
+ $('batch-pack-date').value=b.packaging_date||'';
+ $('batch-bottles').value=b.bottle_count??'';
+ $('batch-size').value=b.bottle_size_ml??'';
+ $('batch-good').value=b.filling_good_bottles??'';
+ $('batch-reject').value=b.filling_rejected_bottles??'';
+ $('batch-quality').value=b.final_quality_status||'';
+ $('batch-note').value=b.public_note||'';
+ $('batch-publish').checked=!!b.is_published;
+ message('batch-message','Đang chỉnh sửa '+b.lot_code+'. Hãy kiểm tra toàn bộ trường trước khi lưu.');
+ $('batch-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('batch-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const lot=formValue('batch-lot').toUpperCase();
+ if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)){message('batch-message','Mã lô không đúng định dạng KN-... .',true);return;}
+ const published=$('batch-publish').checked;
+ if(published&&!confirm('Xác nhận đã đối chiếu hồ sơ gốc, kiểm tra nội dung công khai và có thẩm quyền phê duyệt lô '+lot+'?'))return;
+ const payload={
+  lot_code:lot,
+  product_name:formValue('batch-product')||'Tinh dầu Đại Bi Làng Ho 10 ml',
+  origin:formValue('batch-origin'),
+  raw_material_kg:numericValue('batch-raw'),
+  distillation_runs:numericValue('batch-runs'),
+  distillation_period:formValue('batch-period'),
+  essential_oil_output_ml:numericValue('batch-oil'),
+  formula_summary:formValue('batch-formula'),
+  packaging_date:formValue('batch-pack-date')||null,
+  bottle_count:numericValue('batch-bottles'),
+  bottle_size_ml:numericValue('batch-size'),
+  filling_good_bottles:numericValue('batch-good'),
+  filling_rejected_bottles:numericValue('batch-reject'),
+  final_quality_status:formValue('batch-quality')||'Chưa công bố kết luận chất lượng cuối cùng',
+  public_note:formValue('batch-note'),
+  is_published:published
+ };
+ message('batch-message','Đang lưu hồ sơ '+lot+'...');
+ const {error}=await supabase.from('traceability_batches').upsert(payload,{onConflict:'lot_code'});
+ if(error){message('batch-message','Không lưu được hồ sơ: '+error.message,true);return;}
+ message('batch-message','Đã lưu '+lot+(published?' và công khai':' ở trạng thái bản nháp chưa công khai')+'.');
+ await loadBatches();
+});
+$('batch-reset').addEventListener('click',clearBatchForm);
 async function checkSession(){
  const {data:{session}}=await supabase.auth.getSession();
  if(!session){showDashboard(false);return;}
  const {data:{user}}=await supabase.auth.getUser();
  if(user?.app_metadata?.role!=='htx_admin'){await supabase.auth.signOut();showDashboard(false);message('login-message','Tài khoản chưa được cấp quyền quản trị đơn hàng. Đề nghị quản trị viên HTX cấp app_metadata role = htx_admin.',true);return;}
- showDashboard(true);await loadOrders();
+ showDashboard(true);await Promise.all([loadOrders(),loadBatches()]);
 }
 $('login-form').addEventListener('submit',async e=>{
  e.preventDefault();message('login-message','Đang xác thực...');
