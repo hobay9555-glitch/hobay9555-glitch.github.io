@@ -63,7 +63,7 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
 <div>Bản công bố thông tin sản phẩm</div><div>01/2026/CBSP-KN, ngày 21/12/2026; HTX đã ký và đóng dấu</div>
 <div>Kiểm tra thành phẩm cuối cùng</div><div>Đang cập nhật theo KN-06; chưa công bố kết luận chất lượng cuối cùng</div>
 </div>
-<p style="margin-bottom:0"><small>Nguồn: KN-05, số 01/BB-KN-2026, ngày 20/12/2026 và Bản công bố thông tin sản phẩm số 01/2026/CBSP-KN, ngày 21/12/2026. Bản tự công bố cồn của nhà cung cấp số 03/BL/2024 được HTX lưu hồ sơ. Thông tin này không thay thế phiếu kiểm nghiệm thành phẩm hoặc xác nhận đủ điều kiện lưu hành.</small></p>
+<div class="notice" style="margin-top:14px"><b>Đặt mua sản phẩm:</b> <a href="/tinh-dau-dai-bi/#dat-hang">Mở biểu mẫu đặt hàng – 130.000 đồng/lọ 10 ml</a> · <a href="https://zalo.me/0859284568" target="_blank" rel="noopener">Zalo HTX</a> · <a href="https://m.me/61584878549355" target="_blank" rel="noopener">Messenger HTX</a>.</div>\n<p style="margin-bottom:0"><small>Nguồn: KN-05, số 01/BB-KN-2026, ngày 20/12/2026 và Bản công bố thông tin sản phẩm số 01/2026/CBSP-KN, ngày 21/12/2026. Bản tự công bố cồn của nhà cung cấp số 03/BL/2024 được HTX lưu hồ sơ. Thông tin này không thay thế phiếu kiểm nghiệm thành phẩm hoặc xác nhận đủ điều kiện lưu hành.</small></p>
 </div>
 </section>
 <section class="card">
@@ -107,7 +107,7 @@ small,.muted{color:var(--muted)}footer{background:#102f20;color:#e8eee7;text-ali
   $('lot-record').hidden=!known;
   if(lot)$('lot-input').value=lot;
  }
- if(lotParam)showLot(cleanLot(lotParam));
+ if(lotParam){showLot(cleanLot(lotParam));if(cleanLot(lotParam)==='KN-DB-TP-202612-001'){setTimeout(()=>{$('make').click();},250);}}
  $('make').addEventListener('click',function(){
   const lot=cleanLot($('lot-input').value);
   if(!/^KN-[A-Z0-9-]{5,55}$/.test(lot)){alert('Mã lô chưa đúng định dạng. Vui lòng kiểm tra, ví dụ KN-DB-TP-202612-001.');return;}
