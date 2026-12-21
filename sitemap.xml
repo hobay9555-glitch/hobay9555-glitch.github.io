@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://daibilangho.vn/</loc></url>
-  <url><loc>https://daibilangho.vn/tinh-dau-dai-bi/</loc></url>
-  <url><loc>https://daibilangho.vn/tra-cuu/</loc></url>
-  <url><loc>https://daibilangho.vn/cau-chuyen-a-poac/</loc></url>
+  <url><loc>https://daibilangho.vn/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://daibilangho.vn/cau-chuyen-a-poac/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://daibilangho.vn/tinh-dau-dai-bi/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://daibilangho.vn/tra-cuu/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://daibilangho.vn/chinh-sach-dat-hang/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://daibilangho.vn/chinh-sach-bao-ve-du-lieu/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
