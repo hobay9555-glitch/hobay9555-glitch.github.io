@@ -54,3 +54,16 @@ footer img{background:#f3efdf;border-radius:50%;padding:5px}
 @media(max-width:900px){.trace-grid{grid-template-columns:1fr}.trace-grid article{border-right:0;border-bottom:1px solid #eee7d8}.doc-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.section{padding:60px 7%}.hero{min-height:700px}.trace-head{padding:18px}.trace-grid article{padding:20px}.doc-list{grid-template-columns:1fr}.brand b{font-size:16px}.topline{font-size:9px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Tri thức bản địa – trình bày tập quán văn hóa rõ ràng, tách khỏi tuyên bố y tế */
+.traditional{background:#f8f6ef}
+.traditional-grid{max-width:1120px;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.traditional-grid article{background:#fff;border:1px solid #e7e2d5;border-top:3px solid var(--gold);padding:22px;border-radius:5px}
+.traditional-grid article>span{display:block;color:#96743a;font-size:11px;font-weight:800;letter-spacing:1.1px;margin-bottom:9px}
+.traditional-grid h3{font:700 19px Georgia,"Times New Roman",serif;color:var(--green);margin:0 0 9px}
+.traditional-grid p{font-size:15px;color:#536057;line-height:1.7;margin:0}
+.traditional-foot{max-width:1120px;margin:15px auto 0;background:#fff5df;border:1px solid #ead9aa;border-radius:5px;padding:18px 20px;color:#5b4b2d}
+.traditional-foot p{font-size:14px;line-height:1.7;margin:0 0 14px}
+.traditional-foot .btn{display:inline-block}
+@media(max-width:900px){.traditional-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.traditional-grid{grid-template-columns:1fr}.traditional-grid article{padding:18px}.traditional-foot{padding:16px}}
