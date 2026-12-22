@@ -17,7 +17,7 @@ nav a:hover{color:#a17d3e}
 .hero{min-height:630px}
 .hero-shade{background:linear-gradient(90deg,rgba(12,35,24,.94) 0%,rgba(12,35,24,.76) 47%,rgba(12,35,24,.18) 100%)}
 .hero h1{letter-spacing:.03em}
-.hero-plant img{object-fit:cover;box-shadow:0 24px 70px #0006,0 0 0 10px #e2c77e1c}
+.hero-plant img{object-fit:cover;object-position:center 36%;box-shadow:0 24px 70px #0006,0 0 0 10px #e2c77e1c}
 .section{padding-top:82px;padding-bottom:82px}
 .section h2{letter-spacing:-.02em}
 .intro-photo img,.botany-photo img,.image-grid img,.product-photo img,.factory-grid img,.community img{border-radius:5px}
